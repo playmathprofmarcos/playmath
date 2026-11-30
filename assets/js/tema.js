@@ -85,20 +85,26 @@
       cajaReto.innerHTML = '';
       var exito = logrados >= MINIMO_RETO;
       var caja = el('div', 'resultado' + (exito ? ' resultado-ganado' : ''));
-      var titulo = el('h3', '', exito ? '¡Reto logrado!' : '¡Buen intento!');
+      if (exito) {
+        var img = el('img', 'celebracion');
+        img.src = datos.celebracion.reto;
+        img.alt = 'El leoncito de PlayMath celebra junto a un reloj con un visto: reto logrado';
+        img.width = 440; img.height = 300;
+        caja.appendChild(img);
+      }
+      var titulo = el('h3', '', exito ? '¡Reto logrado!' : '¡Intenta hasta lograrlo, tú puedes!');
       titulo.tabIndex = -1;
       caja.appendChild(titulo);
       caja.appendChild(el('p', 'reto-puntaje', 'Acertaste <strong>' + logrados + ' de ' + TOTAL_RETOS + '</strong> a tiempo.'));
       caja.appendChild(el('p', '', exito
         ? 'Ya calentaste motores. Ahora aprende el tema paso a paso.'
-        : 'Necesitas ' + MINIMO_RETO + ' de ' + TOTAL_RETOS + ' para lograr el reto. Lee Aprende y vuelve a intentarlo: ¡tú puedes!'));
+        : 'Necesitas ' + MINIMO_RETO + ' de ' + TOTAL_RETOS + ' para lograr el reto. Puedes jugar otra vez o repasar en Aprende.'));
       var acc = el('div', 'botones');
-      var ir = el('a', 'boton boton-principal', 'Ir a Aprende');
+      var ir = el('a', 'boton ' + (exito ? 'boton-principal' : 'boton-secundario'), 'Ir a Aprende');
       ir.href = '#aprende';
-      var otra = boton('Jugar otra vez', 'boton-secundario');
+      var otra = boton('Jugar otra vez', exito ? 'boton-secundario' : 'boton-principal');
       otra.addEventListener('click', empezar);
-      acc.appendChild(ir);
-      acc.appendChild(otra);
+      if (exito) { acc.appendChild(ir); acc.appendChild(otra); } else { acc.appendChild(otra); acc.appendChild(ir); }
       caja.appendChild(acc);
       cajaReto.appendChild(caja);
       titulo.focus();

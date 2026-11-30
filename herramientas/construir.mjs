@@ -291,7 +291,7 @@ for (const t of TEMAS_LISTOS) {
     practica: Object.fromEntries(Object.entries(M.PRACTICA).map(([k, v]) => [k, v.map((q) => ({ tipo: q.tipo, enunciado: q.enunciado, opciones: q.opciones, valor: q.valor, pista: nwEcuaciones(q.pista), solucion: nwEcuaciones(q.solucion) }))])),
     medallas: { bronce: medalla('bronce'), plata: medalla('plata'), oro: medalla('oro') },
     descripcionNiveles: DESC_NIVELES,
-    celebracion: { bronce: recurso(ruta, 'assets/img/leon-medalla-bronce.png'), plata: recurso(ruta, 'assets/img/leon-medalla-plata.png'), oro: recurso(ruta, 'assets/img/leon-medalla-oro.png') },
+    celebracion: { bronce: recurso(ruta, 'assets/img/leon-medalla-bronce.png'), plata: recurso(ruta, 'assets/img/leon-medalla-plata.png'), oro: recurso(ruta, 'assets/img/leon-medalla-oro.png'), reto: recurso(ruta, 'assets/img/leon-reto-logrado.png') },
   };
   const json = JSON.stringify(datosJs).replace(/</g, '\\u003c');
   const indice = [...M.APRENDE.matchAll(/<h3 id="([^"]+)">([^<]+)<\/h3>/g)].map((m) => `<li><a href="#${m[1]}">${m[2]}</a></li>`).join('');
