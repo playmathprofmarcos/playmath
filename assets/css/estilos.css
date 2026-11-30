@@ -23,11 +23,13 @@
   --borde: #D5D9E8;
   --radio: 18px;
   --sombra: 0 6px 18px rgba(27, 42, 107, .10);
-  --ancho: 1080px;
+  --ancho: 1200px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+@media (min-width: 1200px) { html { font-size: 18px; } }
+@media (min-width: 1600px) { html { font-size: 19px; } :root { --ancho: 1320px; } }
 body {
   margin: 0;
   font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
@@ -107,6 +109,8 @@ main { display: block; padding-bottom: 40px; }
 
 /* Tarjetas */
 .rejilla { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.rejilla-zonas { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+@media (min-width: 900px) { .rejilla-zonas { grid-template-columns: repeat(3, 1fr); } .rejilla-zonas .tarjeta { padding: 26px 26px 24px; } .rejilla-zonas h3 { font-size: 1.45rem; } .rejilla-zonas p { font-size: 1.05rem; } }
 .rejilla-grados { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .tarjeta { background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra); padding: 20px; border: 2px solid transparent; position: relative; }
 a.tarjeta { text-decoration: none; color: var(--texto); display: block; transition: transform .15s, border-color .15s; }
@@ -128,7 +132,6 @@ a.tarjeta:hover { transform: translateY(-3px); border-color: var(--amarillo); }
 /* Etiquetas */
 .etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .etiqueta { display: inline-block; font-size: .8rem; font-weight: 800; padding: 3px 10px; border-radius: 99px; line-height: 1.4; }
-.etiqueta-cneb { background: var(--celeste-suave); color: var(--azul); }
 .etiqueta-nivel { background: var(--magenta-texto); color: var(--blanco); }
 .etiqueta-pronto { background: var(--gris); color: var(--texto-suave); }
 .etiqueta-preparacion { background: var(--amarillo); color: var(--azul); }
@@ -137,7 +140,7 @@ a.tarjeta:hover { transform: translateY(-3px); border-color: var(--amarillo); }
 .unidad { margin: 28px 0; }
 .unidad-cabecera { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
 .unidad-cabecera h2 { margin: 0; font-size: 1.35rem; }
-.lista-temas { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.lista-temas { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
 .tema { background: var(--blanco); border-radius: 14px; padding: 16px 18px; box-shadow: var(--sombra); }
 .tema.pronto { background: #F8F9FC; box-shadow: none; border: 1px solid var(--borde); }
 .tema .titulo-playmath { display: block; font-size: 1.2rem; font-weight: 900; line-height: 1.25; }

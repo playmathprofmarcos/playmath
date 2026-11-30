@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ZONAS, GRADOS, CNEB } from './datos-1ro.mjs';
+import { ZONAS, GRADOS } from './datos-1ro.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -120,10 +120,6 @@ function medalla(tipo) {
 const MEDALLAS = `<div class="medallas">${['bronce', 'plata', 'oro'].map((m) =>
   `<span class="medalla">${medalla(m)}${{ bronce: 'Bronce', plata: 'Plata', oro: 'Oro' }[m]}</span>`).join('')}</div>`;
 
-function etiquetaCneb(clave) {
-  const c = CNEB[clave];
-  return `<span class="etiqueta etiqueta-cneb" title="Competencia del CNEB: ${esc(c.largo)}">CNEB · ${esc(c.corto)}</span>`;
-}
 const etiquetaEstado = (estado) => estado === 'preparacion'
   ? '<span class="etiqueta etiqueta-preparacion">En preparación</span>'
   : '<span class="etiqueta etiqueta-pronto">Próximamente</span>';
@@ -132,7 +128,7 @@ function tarjetaTema(tema, n, estado) {
   return `<li class="tema${estado === 'proximamente' ? ' pronto' : ''}">
   <span class="titulo-playmath"><span class="num">${n}.</span>${esc(tema.titulo)}</span>
   <span class="nombre-formal">${esc(tema.formal)}</span>
-  <div class="etiquetas">${etiquetaCneb(tema.cneb)}${tema.nivelMas ? '<span class="etiqueta etiqueta-nivel" title="Tema de ampliación: va más allá del programa oficial de 1.°">Nivel +</span>' : ''}</div>
+  ${tema.nivelMas ? '<div class="etiquetas"><span class="etiqueta etiqueta-nivel" title="Tema de ampliación: va más allá del programa oficial de 1.°">Nivel +</span></div>' : ''}
 </li>`;
 }
 
@@ -207,10 +203,10 @@ ${grados}
 <section class="seccion"><div class="contenedor">
   <h1>1.° de secundaria</h1>
   <p class="intro">Elige una zona. Primero llega la Unidad 1 de Aritmética; las demás zonas ya muestran sus temas y se irán abriendo por etapas.</p>
-  <div class="rejilla">
+  <div class="rejilla rejilla-zonas">
 ${zonas}
   </div>
-  <div class="aviso"><p><strong>¿Qué significan las etiquetas?</strong> «CNEB» indica la competencia del currículo que trabaja cada tema y «Nivel +» marca los temas que van más allá del programa oficial. <a href="${e('para-padres/')}">Más información</a></p></div>
+  <div class="aviso"><p><strong>¿Qué significa «Nivel +»?</strong> Marca los temas de ampliación, que van más allá del programa oficial del grado. <a href="${e('para-padres/')}">Más información</a></p></div>
 </div></section>`;
   paginas.push({ ruta, html: pagina({ ruta, titulo: '1.° de secundaria', descripcion: 'Matemática de 1.° de secundaria en PlayMath: Aritmética, Álgebra, Geometría, Estadística y probabilidad, y Razonamiento Matemático.', cuerpo, migas: [{ ruta: '', texto: 'Inicio' }, { ruta, texto: '1.° de secundaria' }] }) });
 }
@@ -240,16 +236,14 @@ for (const z of ZONAS) {
       const cab = u.nombre ? `<div class="unidad-cabecera"><h2>${esc(u.nombre)}</h2>${etiquetaEstado(u.estado)}</div>` : '';
       return `<div class="unidad">${cab}<ul class="lista-temas">\n${temas}\n</ul></div>`;
     }).join('\n');
-    const cnebZona = z.cneb
-      ? `<div class="etiquetas">${etiquetaCneb(z.cneb)}${z.slug === 'aritmetica' ? etiquetaCneb('regularidad') : ''}</div>`
-      : '<p class="intro">El currículo no tiene una competencia propia de Razonamiento Matemático; cada tema lleva la que más trabaja.</p>';
+    const introZona = `<p class="intro">${esc(z.lema)}</p>`;
     const nota = z.slug === 'aritmetica'
       ? '<div class="aviso aviso-amarillo"><p>Estamos preparando la <strong>Unidad 1</strong> completa: Reto 10 s, Aprende y Practica gratis en cada tema. Las Unidades 2 a 4 llegan después.</p></div>'
       : '<div class="aviso"><p>Esta zona se abrirá en una próxima etapa. Ya puedes ver los temas que tendrá.</p></div>';
     cuerpo = `
 <section class="seccion"><div class="contenedor">
   <h1>${esc(z.nombre)}</h1>
-  ${cnebZona}
+  ${introZona}
   ${nota}
   ${unidades}
 </div></section>`;
@@ -333,12 +327,6 @@ for (const z of ZONAS) {
   </ul>
   <h2>¿Qué significa la etiqueta «Nivel +»?</h2>
   <p>Marca los temas de ampliación: van más allá del programa oficial del grado. Son un plus para quien quiere avanzar o prepararse para concursos, y se pueden estudiar con calma.</p>
-  <h2>¿Qué es la etiqueta «CNEB»?</h2>
-  <p>Indica la competencia matemática del Currículo Nacional de la Educación Básica del Perú que trabaja cada tema. Son cuatro:</p>
-  <ul>
-    ${Object.values(CNEB).map((c) => `<li>${esc(c.largo)}.</li>`).join('\n    ')}
-  </ul>
-  <p>Aunque las etiquetas siguen el currículo peruano, el contenido sirve a estudiantes de cualquier país.</p>
   <h2>Privacidad</h2>
   <ul>
     <li>No hay cuentas ni registro, y el sitio no pide datos personales.</li>
@@ -350,7 +338,7 @@ for (const z of ZONAS) {
   <h2>Contacto</h2>
   <p><a class="boton boton-whatsapp" href="${wa('Hola, Prof. Marcos. Tengo una consulta sobre PlayMath.')}" rel="noopener" target="_blank">Escribir por WhatsApp</a></p>
 </div></section>`;
-  paginas.push({ ruta, html: pagina({ ruta, titulo: 'Para padres', descripcion: 'Cómo funciona PlayMath, qué significan las etiquetas «Nivel +» y «CNEB», y cómo cuidamos la privacidad.', cuerpo, migas: [{ ruta: '', texto: 'Inicio' }, { ruta, texto: 'Para padres' }] }) });
+  paginas.push({ ruta, html: pagina({ ruta, titulo: 'Para padres', descripcion: 'Cómo funciona PlayMath, qué significa la etiqueta «Nivel +» y cómo cuidamos la privacidad.', cuerpo, migas: [{ ruta: '', texto: 'Inicio' }, { ruta, texto: 'Para padres' }] }) });
 }
 
 // Quién soy (texto del documento «Quien soy - PlayMath (3)»)
