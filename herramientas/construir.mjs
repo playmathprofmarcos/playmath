@@ -4,8 +4,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import crypto from 'node:crypto';
 import { ZONAS, GRADOS } from './datos-1ro.mjs';
 import * as T1 from './temas/que-se-resuelve-primero.mjs';
+
+// Versión corta de cada archivo para que el navegador no use una copia vieja al publicar cambios.
+const RAIZ_VER = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ver = (rel) => '?v=' + crypto.createHash('sha1').update(fs.readFileSync(path.join(RAIZ_VER, rel))).digest('hex').slice(0, 8);
 
 // Temas ya publicados (con contenido completo y verificado).
 const TEMAS_LISTOS = [{ zona: 'aritmetica', modulo: T1, n: 1, siguiente: 'Multiplicar a lo grande' }];
@@ -82,8 +87,8 @@ function pagina({ ruta, titulo, descripcion, cuerpo, migas = [] }) {
 <meta property="og:image" content="${URL_SITIO}assets/img/og-playmath.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="${r('assets/fuentes/nunito-900.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${r('assets/css/estilos.css')}">
-<script src="${r('assets/js/playmath.js')}" defer></script>
+<link rel="stylesheet" href="${r('assets/css/estilos.css')}${ver('assets/css/estilos.css')}">
+<script src="${r('assets/js/playmath.js')}${ver('assets/js/playmath.js')}" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -339,7 +344,7 @@ for (const t of TEMAS_LISTOS) {
   </nav>
 </div>
 <script type="application/json" id="datos-tema">${json}</script>
-<script src="${recurso(ruta, 'assets/js/tema.js')}" defer></script>`;
+<script src="${recurso(ruta, 'assets/js/tema.js')}${ver('assets/js/tema.js')}" defer></script>`;
   paginas.push({ ruta, html: pagina({ ruta, titulo: `${M.TEMA.titulo} ${M.TEMA.formal}`, descripcion: M.TEMA.descripcion, cuerpo,
     migas: [{ ruta: '', texto: 'Inicio' }, { ruta: '1ro/', texto: '1.° de secundaria' }, { ruta: `1ro/${z.slug}/`, texto: z.nombre }, { ruta, texto: M.TEMA.titulo }] }) });
 }
