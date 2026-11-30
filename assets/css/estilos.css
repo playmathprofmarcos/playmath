@@ -221,6 +221,9 @@ a.tema-enlace:hover { transform: translateY(-3px); }
 /* Reto 10 s */
 .reto-caja { background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra); padding: 22px; border: 3px solid var(--amarillo); max-width: 720px; }
 .reto-intro { font-size: 1.15rem; }
+.reto-cuenta { font-weight: 800; color: var(--azul); margin: 0 0 10px; }
+.reto-caja .resultado { box-shadow: none; padding: 8px 0 0; max-width: none; border: 0; }
+.reto-puntaje { font-size: 1.2rem; }
 .reto-tiempo { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .barra-tiempo { flex: 1; height: 14px; background: var(--gris); border-radius: 99px; overflow: hidden; }
 .barra-tiempo span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--magenta), var(--amarillo)); border-radius: 99px; }

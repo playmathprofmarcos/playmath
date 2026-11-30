@@ -60,22 +60,56 @@
   // ---------- Reto 10 s ----------
   var cajaReto = document.getElementById('reto-juego');
   if (cajaReto) {
-    var ordenRetos = barajar(datos.retos.map(function (_, i) { return i; }));
-    var posReto = 0;
+    var TOTAL_RETOS = datos.retos.length;
+    var MINIMO_RETO = TOTAL_RETOS - 1;
+    var ordenRetos, posReto, logrados;
     var reloj = null;
 
     var inicio = function () {
       cajaReto.innerHTML = '';
-      cajaReto.appendChild(el('p', 'reto-intro', 'Tienes <strong>10 segundos</strong> para responder. ¿Listo?'));
+      cajaReto.appendChild(el('p', 'reto-intro', 'Son <strong>' + TOTAL_RETOS + ' retos</strong>. Tienes <strong>10 segundos</strong> para responder cada uno. Logras el reto si aciertas ' + MINIMO_RETO + ' de ' + TOTAL_RETOS + ' a tiempo. ¿Listo?'));
       var b = boton('Empezar reto');
-      b.addEventListener('click', function () { mostrarReto(); });
+      b.addEventListener('click', empezar);
       cajaReto.appendChild(b);
     };
 
+    var empezar = function () {
+      ordenRetos = barajar(datos.retos.map(function (_, i) { return i; }));
+      posReto = 0;
+      logrados = 0;
+      mostrarReto();
+    };
+
+    var finalReto = function () {
+      clearInterval(reloj);
+      cajaReto.innerHTML = '';
+      var exito = logrados >= MINIMO_RETO;
+      var caja = el('div', 'resultado' + (exito ? ' resultado-ganado' : ''));
+      var titulo = el('h3', '', exito ? '¡Reto logrado!' : '¡Buen intento!');
+      titulo.tabIndex = -1;
+      caja.appendChild(titulo);
+      caja.appendChild(el('p', 'reto-puntaje', 'Acertaste <strong>' + logrados + ' de ' + TOTAL_RETOS + '</strong> a tiempo.'));
+      caja.appendChild(el('p', '', exito
+        ? 'Ya calentaste motores. Ahora aprende el tema paso a paso.'
+        : 'Necesitas ' + MINIMO_RETO + ' de ' + TOTAL_RETOS + ' para lograr el reto. Lee Aprende y vuelve a intentarlo: ¡tú puedes!'));
+      var acc = el('div', 'botones');
+      var ir = el('a', 'boton boton-principal', 'Ir a Aprende');
+      ir.href = '#aprende';
+      var otra = boton('Jugar otra vez', 'boton-secundario');
+      otra.addEventListener('click', empezar);
+      acc.appendChild(ir);
+      acc.appendChild(otra);
+      caja.appendChild(acc);
+      cajaReto.appendChild(caja);
+      titulo.focus();
+    };
+
     var mostrarReto = function () {
-      var r = datos.retos[ordenRetos[posReto % ordenRetos.length]];
+      var r = datos.retos[ordenRetos[posReto]];
       posReto++;
       cajaReto.innerHTML = '';
+      var marcador = el('p', 'reto-cuenta', 'Reto ' + posReto + ' de ' + TOTAL_RETOS + ' · Logrados: ' + logrados);
+      cajaReto.appendChild(marcador);
       var tiempo = el('div', 'reto-tiempo');
       var barra = el('div', 'barra-tiempo'); var relleno = el('span');
       barra.appendChild(relleno);
@@ -99,11 +133,14 @@
           var botones = lista.querySelectorAll('button');
           botones.forEach(function (x, k) { x.disabled = true; if (k === r.correcta) x.classList.add('bien'); });
           var ok = i === r.correcta;
+          if (ok && aTiempo) logrados++;
+          marcador.textContent = 'Reto ' + posReto + ' de ' + TOTAL_RETOS + ' · Logrados: ' + logrados;
           if (!ok) b.classList.add('mal');
           aviso.className = 'retro ' + (ok ? 'retro-bien' : 'retro-mal');
           aviso.innerHTML = (ok ? (aTiempo ? '<strong>¡Correcto y a tiempo!</strong> ' : '<strong>¡Correcto!</strong> ') : '<strong>Esta vez no.</strong> ') + r.explicacion;
-          var otro = boton('Otro reto');
-          otro.addEventListener('click', mostrarReto);
+          var ultimo = posReto >= TOTAL_RETOS;
+          var otro = boton(ultimo ? 'Ver mi resultado' : 'Siguiente reto');
+          otro.addEventListener('click', ultimo ? finalReto : mostrarReto);
           cajaReto.appendChild(otro);
           otro.focus();
         });
