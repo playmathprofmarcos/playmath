@@ -177,9 +177,9 @@ export const APRENDE = `
 
 <article class="ejemplo">
   <h4>Ejemplo 5</h4>
-  <p>En un juego, Tomás gana 3 rondas de 12 puntos cada una y 2 rondas de 5 puntos cada una. Luego pierde 9 puntos por una penalidad. ¿Cuántos puntos tiene al final?</p>
+  <p>En un juego, Tomás gana 3 rondas de 12 puntos cada una y 2 rondas de 5 puntos cada una. Luego pierde 9 puntos por una penalización. ¿Cuántos puntos tiene al final?</p>
   <ol class="pasos-solucion">
-    ${paso(1, 'Escribimos el problema como una sola expresión: lo que gana en las rondas de 12, más lo que gana en las rondas de 5, menos la penalidad.', '3 × 12 + 2 × 5 − 9')}
+    ${paso(1, 'Escribimos el problema como una sola expresión: lo que gana en las rondas de 12, más lo que gana en las rondas de 5, menos la penalización.', '3 × 12 + 2 × 5 − 9')}
     ${paso(2, 'Las multiplicaciones: 3 × 12 = 36 y 2 × 5 = 10.', '36 + 10 − 9')}
     ${paso(3, 'Suma y resta de izquierda a derecha: 36 + 10 = 46 y 46 − 9 = 37.', '37')}
   </ol>
@@ -251,9 +251,9 @@ export const PRACTICA = {
   oro: [
     { tipo: 'numero', enunciado: 'Resuelve <span class="expr">{2 × [18 − (4 + 2) × 2] + 6} ÷ 3</span>', expr: '{2 × [18 − (4 + 2) × 2] + 6} ÷ 3', valor: 6,
       pista: 'De adentro hacia afuera: paréntesis, corchete, llave y al final la división.', solucion: '4 + 2 = 6; 6 × 2 = 12; 18 − 12 = 6; 2 × 6 = 12; 12 + 6 = 18; luego 18 ÷ 3 = 6.' },
-    { tipo: 'numero', enunciado: 'En la tienda del colegio, Valeria compra 3 cuadernos de 7 monedas cada uno y 4 lápices de 2 monedas cada uno. Paga con 50 monedas. ¿Cuántas monedas recibe de vuelto?', expr: '50 − (3 × 7 + 4 × 2)', valor: 21,
-      pista: 'Calcula primero cuánto gasta en total: 3 × 7 + 4 × 2. Luego réstalo de 50.', solucion: '50 − (3 × 7 + 4 × 2) = 50 − (21 + 8) = 50 − 29 = 21. Recibe 21 monedas de vuelto.' },
-    { tipo: 'numero', enunciado: 'En un partido de básquet, un equipo anotó 12 canastas de 2 puntos, 5 triples de 3 puntos y 9 tiros libres de 1 punto. ¿Cuántos puntos anotó en total?', expr: '12 × 2 + 5 × 3 + 9 × 1', valor: 48,
+    { tipo: 'numero', enunciado: 'En la tienda del colegio, Valeria compra 3 cuadernos de 7 monedas cada uno y 4 lápices de 2 monedas cada uno. Paga con 50 monedas. ¿Cuántas monedas recibe de cambio?', expr: '50 − (3 × 7 + 4 × 2)', valor: 21,
+      pista: 'Calcula primero cuánto gasta en total: 3 × 7 + 4 × 2. Luego réstalo de 50.', solucion: '50 − (3 × 7 + 4 × 2) = 50 − (21 + 8) = 50 − 29 = 21. Recibe 21 monedas de cambio.' },
+    { tipo: 'numero', enunciado: 'En un partido de baloncesto, un equipo anotó 12 canastas de 2 puntos, 5 triples de 3 puntos y 9 tiros libres de 1 punto. ¿Cuántos puntos anotó en total?', expr: '12 × 2 + 5 × 3 + 9 × 1', valor: 48,
       pista: 'Multiplica cada tipo de tiro por sus puntos y luego suma.', solucion: '12 × 2 + 5 × 3 + 9 × 1 = 24 + 15 + 9 = 48 puntos.' },
     { tipo: 'numero', enunciado: 'Un bus sale con 38 pasajeros. En la primera parada bajan 9 y suben 14. En la segunda parada bajan 21. ¿Cuántos pasajeros quedan en el bus?', expr: '38 − 9 + 14 − 21', valor: 22,
       pista: 'Sigue el orden del viaje: resta los que bajan y suma los que suben, de izquierda a derecha.', solucion: '38 − 9 + 14 − 21: 38 − 9 = 29; 29 + 14 = 43; 43 − 21 = 22 pasajeros.' },
@@ -261,8 +261,8 @@ export const PRACTICA = {
       pista: 'Prueba cada opción: resuelve primero lo que está entre paréntesis.', solucion: '2 × (5 + 3) × 4 = 2 × 8 × 4 = 64. Las otras dan 52 y 22.' },
     { tipo: 'opcion', enunciado: 'Andrés resolvió <span class="expr">18 − 6 ÷ 3</span> y obtuvo 4. ¿Cuál fue su error?', opciones: ['Restó antes de dividir; lo correcto es 16', 'Dividió antes de restar; lo correcto es 4', 'No tiene ningún error'], expr: '18 − 6 ÷ 3', valor: 16, otras: [['(18 − 6) ÷ 3', 4]],
       pista: '¿Qué va primero, la división o la resta?', solucion: 'La división va antes que la resta: 6 ÷ 3 = 2 y 18 − 2 = 16. Andrés hizo (18 − 6) ÷ 3 = 4.' },
-    { tipo: 'numero', enunciado: 'Una profesora tiene 5 cajas con 24 plumones cada una. Reparte todos los plumones en partes iguales entre 8 grupos. ¿Cuántos plumones recibe cada grupo?', expr: '5 × 24 ÷ 8', valor: 15,
-      pista: 'Primero calcula cuántos plumones hay en total y luego reparte.', solucion: '5 × 24 ÷ 8 = 120 ÷ 8 = 15 plumones por grupo.' },
+    { tipo: 'numero', enunciado: 'Una profesora tiene 5 cajas con 24 marcadores cada una. Reparte todos los marcadores en partes iguales entre 8 grupos. ¿Cuántos marcadores recibe cada grupo?', expr: '5 × 24 ÷ 8', valor: 15,
+      pista: 'Primero calcula cuántos marcadores hay en total y luego reparte.', solucion: '5 × 24 ÷ 8 = 120 ÷ 8 = 15 marcadores por grupo.' },
     { tipo: 'numero', enunciado: 'En un videojuego, Sofía abre 6 cofres con 25 monedas cada uno. Gasta 40 monedas en una armadura y reparte lo que le queda en partes iguales con su hermano. ¿Cuántas monedas recibe cada uno?', expr: '(6 × 25 − 40) ÷ 2', valor: 55,
       pista: 'Lo que le queda va entre paréntesis, porque se calcula antes de repartir.', solucion: '(6 × 25 − 40) ÷ 2 = (150 − 40) ÷ 2 = 110 ÷ 2 = 55 monedas para cada uno.' },
     { tipo: 'numero', enunciado: 'Para un cumpleaños se preparan 4 jarras de jugo que alcanzan para 6 vasos cada una y 3 botellas que alcanzan para 8 vasos cada una. Si cada invitado toma 2 vasos, ¿para cuántos invitados alcanza?', expr: '(4 × 6 + 3 × 8) ÷ 2', valor: 24,

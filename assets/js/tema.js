@@ -261,7 +261,13 @@
         if (gano) { e.tema.medallas[nivel] = true; guardar(e.todo); }
         cajaPractica.innerHTML = '';
         var caja = el('div', 'resultado' + (gano ? ' resultado-ganado' : ''));
-        if (gano) caja.appendChild(el('div', 'medalla-grande', datos.medallas[nivel]));
+        if (gano) {
+          var img = el('img', 'celebracion');
+          img.src = datos.celebracion[nivel];
+          img.alt = 'El leoncito de PlayMath celebra junto a la medalla ' + (nivel === 'oro' ? 'de oro' : nivel === 'plata' ? 'de plata' : 'de bronce');
+          img.width = 440; img.height = 300;
+          caja.appendChild(img);
+        }
         caja.appendChild(el('h3', '', gano ? '¡Ganaste la medalla ' + (nivel === 'oro' ? 'de oro' : nivel === 'plata' ? 'de plata' : 'de bronce') + '!' : 'Obtuviste ' + aciertos + ' de ' + preguntas.length));
         caja.appendChild(el('p', '', gano
           ? 'Obtuviste ' + aciertos + ' de ' + preguntas.length + ' aciertos al primer intento. Tu medalla quedó guardada en este dispositivo.'
