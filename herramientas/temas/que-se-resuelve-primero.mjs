@@ -1,0 +1,273 @@
+// Tema 1 de la Unidad 1 de Aritmética (1.° de secundaria).
+// Contenido original de PlayMath. Índice aprobado por el Prof. Marcos Vergara el 30-nov-2026.
+// Notación: × para multiplicar, ÷ para dividir, − (signo menos). Todas las divisiones son exactas.
+// Toda expresión con resultado se comprueba con herramientas/verificar-tema.py.
+
+export const TEMA = {
+  id: '1ro-aritmetica-u1-t1',
+  slug: 'que-se-resuelve-primero',
+  titulo: '¿Qué se resuelve primero?',
+  formal: 'Operaciones combinadas',
+  descripcion: 'Operaciones combinadas con números naturales: el orden de las operaciones, los signos de agrupación, errores comunes y ejemplos resueltos paso a paso. Con Reto 10 s y práctica interactiva.',
+};
+
+// ---------- Reto 10 s ----------
+export const RETOS = [
+  { pregunta: '¿Cuánto es <span class="expr">2 + 3 × 4</span>?', opciones: ['20', '14', '24'], correcta: 1,
+    expr: '2 + 3 × 4', valor: 14,
+    explicacion: 'Primero se multiplica: 3 × 4 = 12. Luego se suma: 2 + 12 = 14.' },
+  { pregunta: '¿Cuánto es <span class="expr">24 ÷ 4 × 2</span>?', opciones: ['3', '12', '6'], correcta: 1,
+    expr: '24 ÷ 4 × 2', valor: 12,
+    explicacion: 'La división y la multiplicación están en el mismo nivel: se hacen de izquierda a derecha. 24 ÷ 4 = 6 y 6 × 2 = 12.' },
+  { pregunta: '¿Cuánto es <span class="expr">20 − 5 + 3</span>?', opciones: ['12', '18', '22'], correcta: 1,
+    expr: '20 − 5 + 3', valor: 18,
+    explicacion: 'La resta y la suma están en el mismo nivel: se hacen de izquierda a derecha. 20 − 5 = 15 y 15 + 3 = 18.' },
+  { pregunta: '¿Cuál de estas expresiones da 50?', opciones: ['(6 + 4) × 5', '6 + (4 × 5)', '6 + 4 × 5'], correcta: 0,
+    expr: '(6 + 4) × 5', valor: 50, otras: [['6 + (4 × 5)', 26], ['6 + 4 × 5', 26]],
+    explicacion: '(6 + 4) × 5 = 10 × 5 = 50. Las otras dos dan 26: sin paréntesis, o con el paréntesis en 4 × 5, primero se multiplica.' },
+  { pregunta: '¿Cuánto es <span class="expr">100 − 10 × (3 + 2)</span>?', opciones: ['450', '72', '50'], correcta: 2,
+    expr: '100 − 10 × (3 + 2)', valor: 50,
+    explicacion: 'Primero el paréntesis: 3 + 2 = 5. Luego la multiplicación: 10 × 5 = 50. Al final la resta: 100 − 50 = 50.' },
+];
+
+// ---------- Aprende ----------
+// Cada [expresión, valor] que aparece en el texto se comprueba con el programa.
+export const COMPROBACIONES_APRENDE = [
+  ['8 + 2 × 3', 14], ['(8 + 2) × 3', 30],
+  ['30 − 12 ÷ 4 × 2 + 1', 25],
+  ['[20 − (2 + 3) × 2] ÷ 5', 2],
+  ['3 × (4 + 1)', 15],
+  ['25 × 7 × 4', 700], ['25 × 4 × 7', 700], ['38 + 17 + 3', 58], ['38 + (17 + 3)', 58],
+  ['6 × (10 + 3)', 78], ['6 × 10 + 6 × 3', 78], ['9 × 99', 891], ['9 × (100 − 1)', 891], ['9 × 100 − 9 × 1', 891],
+  ['(20 − 8) − 2', 10], ['20 − (8 − 2)', 14], ['(40 ÷ 4) ÷ 2', 5], ['40 ÷ (4 ÷ 2)', 20],
+  ['7 + 0 × 25', 7], ['1 × 39', 39], ['0 ÷ 8', 0], ['48 − 13 + 5', 40], ['60 ÷ 5 × 3', 36],
+  ['2 + 3 × 4', 14], ['(2 + 3) × 4', 20], ['24 ÷ 4 × 2', 12], ['24 ÷ (4 × 2)', 3], ['20 − 5 + 3', 18], ['20 − (5 + 3)', 12],
+  ['3 × (2 + 4 × 5)', 66], ['3 × ((2 + 4) × 5)', 90], ['5 × (4 + 2)', 30], ['5 × 4 + 2', 22], ['5 × 4 + 5 × 2', 30],
+  ['(18 + 12) ÷ 6', 5], ['18 + 12 ÷ 6', 20], ['18 ÷ 6 + 12 ÷ 6', 5],
+  ['15 + 6 × 3 − 8 ÷ 2', 29], ['15 + 18 − 4', 29],
+  ['48 ÷ 6 × 2 + 5', 21],
+  ['3 × (12 − 4) + 20 ÷ (7 − 2)', 28], ['3 × 12 − 3 × 4', 24],
+  ['{40 − [5 + 3 × (9 − 6)]} ÷ 2', 13],
+  ['3 × 12 + 2 × 5 − 9', 37],
+  ['4 × (15 + 12)', 108], ['4 × 15 + 4 × 12', 108],
+];
+
+const paso = (n, texto, expr) => `<li><span class="paso-n">Paso ${n}</span> ${texto}${expr ? `<span class="expr-bloque">${expr}</span>` : ''}</li>`;
+
+export const APRENDE = `
+<h3 id="aprende-que-es">¿Qué es una operación combinada?</h3>
+<p>Una <strong>operación combinada</strong> es una expresión que tiene dos o más operaciones, por ejemplo <span class="expr">8 + 2 × 3</span>.</p>
+<p>Si cada persona la resolviera en el orden que quisiera, habría resultados distintos: quien suma primero obtiene 30, porque 8 + 2 = 10 y 10 × 3 = 30; quien multiplica primero obtiene 14, porque 2 × 3 = 6 y 8 + 6 = 14. Pero una expresión matemática debe tener <strong>un solo resultado</strong>. Por eso todos seguimos el mismo orden, y el resultado correcto es <strong>14</strong>.</p>
+
+<h3 id="aprende-orden">El orden de las operaciones</h3>
+<p>Imagina una escalera de tres escalones. Siempre se empieza por el escalón de arriba:</p>
+<ol class="escalera">
+  <li><span class="escalon e1">1</span><div><strong>Signos de agrupación</strong><br>Lo que está dentro de ( ), [ ] y { }, de adentro hacia afuera.</div></li>
+  <li><span class="escalon e2">2</span><div><strong>Multiplicaciones y divisiones</strong><br>En el orden en que aparecen, de izquierda a derecha.</div></li>
+  <li><span class="escalon e3">3</span><div><strong>Sumas y restas</strong><br>En el orden en que aparecen, de izquierda a derecha.</div></li>
+</ol>
+<div class="aviso aviso-amarillo"><p><strong>¡Atención!</strong> La multiplicación no va siempre antes que la división, ni la suma antes que la resta. Las operaciones del mismo escalón se resuelven <strong>de izquierda a derecha</strong>.</p></div>
+<p>Por ejemplo, en <span class="expr">30 − 12 ÷ 4 × 2 + 1</span>:</p>
+<ul class="calculo">
+  <li>Escalón 2, de izquierda a derecha: 12 ÷ 4 = 3 y luego 3 × 2 = 6. Queda <span class="expr">30 − 6 + 1</span>.</li>
+  <li>Escalón 3, de izquierda a derecha: 30 − 6 = 24 y luego 24 + 1 = 25.</li>
+</ul>
+<p>El resultado es <strong>25</strong>.</p>
+
+<h3 id="aprende-agrupacion">Signos de agrupación</h3>
+<p>Los <strong>paréntesis ( )</strong>, los <strong>corchetes [ ]</strong> y las <strong>llaves { }</strong> indican qué parte se resuelve primero. Cuando hay unos dentro de otros, se empieza por el de más adentro: primero los paréntesis, luego los corchetes y al final las llaves. Dentro de cada uno se respeta la misma escalera.</p>
+<p>Por ejemplo, en <span class="expr">[20 − (2 + 3) × 2] ÷ 5</span>:</p>
+<ul class="calculo">
+  <li>Paréntesis: 2 + 3 = 5. Queda <span class="expr">[20 − 5 × 2] ÷ 5</span>.</li>
+  <li>Corchetes, respetando la escalera: 5 × 2 = 10 y 20 − 10 = 10. Queda <span class="expr">10 ÷ 5</span>.</li>
+  <li>Al final: 10 ÷ 5 = 2.</li>
+</ul>
+<p>Un número escrito junto a un paréntesis, como 3(4 + 1), significa una multiplicación: 3 × (4 + 1) = 15. En PlayMath siempre escribiremos el signo ×.</p>
+
+<h3 id="aprende-propiedades">Propiedades que ayudan a calcular</h3>
+<p>Estas propiedades no cambian el resultado, pero pueden hacer el cálculo más fácil.</p>
+<ul>
+  <li><strong>Conmutativa</strong> (suma y multiplicación): el orden no altera el resultado. Así, 25 × 7 × 4 = 25 × 4 × 7 = 100 × 7 = 700.</li>
+  <li><strong>Asociativa</strong> (suma y multiplicación): se pueden agrupar de otra forma. Así, 38 + 17 + 3 = 38 + (17 + 3) = 38 + 20 = 58.</li>
+  <li><strong>Distributiva</strong>: multiplicar por una suma (o una resta) es multiplicar por cada parte. Así, 6 × (10 + 3) = 6 × 10 + 6 × 3 = 60 + 18 = 78, y 9 × 99 = 9 × (100 − 1) = 900 − 9 = 891.</li>
+</ul>
+<div class="aviso"><p><strong>La resta y la división no cumplen estas propiedades.</strong> 10 − 4 = 6, pero 4 − 10 no da 6; 12 ÷ 3 = 4, pero 3 ÷ 12 no da 4. Tampoco se pueden agrupar como uno quiera: (20 − 8) − 2 = 10, pero 20 − (8 − 2) = 14; y (40 ÷ 4) ÷ 2 = 5, pero 40 ÷ (4 ÷ 2) = 20. Por eso, con restas y divisiones, ir de izquierda a derecha es obligatorio.</p></div>
+
+<h3 id="aprende-casos">Casos especiales</h3>
+<ul>
+  <li><strong>Multiplicar por 0 da 0.</strong> En 7 + 0 × 25, primero 0 × 25 = 0, y el resultado es 7.</li>
+  <li><strong>Multiplicar por 1 no cambia el número.</strong> 1 × 39 = 39.</li>
+  <li><strong>0 dividido entre cualquier número (distinto de 0) da 0.</strong> 0 ÷ 8 = 0.</li>
+  <li><strong>No se puede dividir entre 0.</strong> Una expresión como 12 ÷ (4 − 4) no tiene resultado, porque el paréntesis vale 0.</li>
+  <li><strong>Solo sumas y restas, o solo multiplicaciones y divisiones:</strong> se resuelve de izquierda a derecha. 48 − 13 + 5 = 35 + 5 = 40, y 60 ÷ 5 × 3 = 12 × 3 = 36.</li>
+</ul>
+
+<h3 id="aprende-errores">Errores comunes</h3>
+<div class="errores">
+  <div class="error-caja"><p class="error-titulo">Sumar antes de multiplicar</p><p class="mal"><span class="marca-mal">Incorrecto</span> 2 + 3 × 4 = 5 × 4 = 20</p><p class="bien"><span class="marca-bien">Correcto</span> 2 + 3 × 4 = 2 + 12 = 14</p></div>
+  <div class="error-caja"><p class="error-titulo">Multiplicar siempre antes de dividir</p><p class="mal"><span class="marca-mal">Incorrecto</span> 24 ÷ 4 × 2 = 24 ÷ 8 = 3</p><p class="bien"><span class="marca-bien">Correcto</span> 24 ÷ 4 × 2 = 6 × 2 = 12</p></div>
+  <div class="error-caja"><p class="error-titulo">Sumar antes que una resta que estaba primero</p><p class="mal"><span class="marca-mal">Incorrecto</span> 20 − 5 + 3 = 20 − 8 = 12</p><p class="bien"><span class="marca-bien">Correcto</span> 20 − 5 + 3 = 15 + 3 = 18</p></div>
+  <div class="error-caja"><p class="error-titulo">Olvidar la escalera dentro del paréntesis</p><p class="mal"><span class="marca-mal">Incorrecto</span> 3 × (2 + 4 × 5) = 3 × (6 × 5) = 90</p><p class="bien"><span class="marca-bien">Correcto</span> 3 × (2 + 4 × 5) = 3 × (2 + 20) = 3 × 22 = 66</p></div>
+  <div class="error-caja"><p class="error-titulo">Quitar el paréntesis sin multiplicar cada parte</p><p class="mal"><span class="marca-mal">Incorrecto</span> 5 × (4 + 2) = 5 × 4 + 2 = 22</p><p class="bien"><span class="marca-bien">Correcto</span> 5 × (4 + 2) = 5 × 6 = 30, o también 5 × 4 + 5 × 2 = 30</p></div>
+</div>
+
+<h3 id="aprende-problemas">Del problema a la expresión</h3>
+<p>Para escribir un problema como una sola expresión:</p>
+<ol>
+  <li>Identifica las cantidades y qué se hace con cada una.</li>
+  <li>Escribe cada parte con su operación.</li>
+  <li>Usa paréntesis cuando una suma o una resta deba hacerse <strong>antes</strong> de multiplicar o dividir.</li>
+</ol>
+<p><em>Se reparten en partes iguales 18 lápices rojos y 12 lápices azules entre 6 estudiantes. ¿Cuántos lápices recibe cada uno?</em></p>
+<p>Primero hay que juntar todos los lápices y después repartir. La expresión correcta es <span class="expr">(18 + 12) ÷ 6 = 30 ÷ 6 = 5</span>. Sin paréntesis, 18 + 12 ÷ 6 daría 20, porque se dividiría solo el 12. Cada estudiante recibe <strong>5 lápices</strong>.</p>
+
+<h3 id="aprende-ejemplos">Ejemplos resueltos</h3>
+<div class="como-se-resuelve">
+  <p class="cs-titulo">¿Cómo se resuelve?</p>
+  <p>Se sigue la escalera: primero los signos de agrupación (de adentro hacia afuera), luego multiplicaciones y divisiones, y al final sumas y restas. En cada escalón se va de izquierda a derecha. Al terminar, se comprueba el resultado.</p>
+</div>
+
+<article class="ejemplo">
+  <h4>Ejemplo 1</h4>
+  <p>Resuelve <span class="expr">15 + 6 × 3 − 8 ÷ 2</span>.</p>
+  <ol class="pasos-solucion">
+    ${paso(1, 'No hay signos de agrupación. Resolvemos multiplicaciones y divisiones de izquierda a derecha: 6 × 3 = 18 y 8 ÷ 2 = 4.', '15 + 18 − 4')}
+    ${paso(2, 'Resolvemos la suma y la resta de izquierda a derecha: 15 + 18 = 33 y 33 − 4 = 29.', '29')}
+  </ol>
+  <p class="comprobacion"><strong>Comprobación:</strong> deshacemos la suma y la resta: 29 + 4 = 33 y 33 − 18 = 15. Volvemos al número del inicio.</p>
+  <p class="respuesta"><strong>Respuesta:</strong> el resultado es 29.</p>
+</article>
+
+<article class="ejemplo">
+  <h4>Ejemplo 2</h4>
+  <p>Resuelve <span class="expr">48 ÷ 6 × 2 + 5</span>.</p>
+  <ol class="pasos-solucion">
+    ${paso(1, 'La división y la multiplicación están en el mismo escalón. Vamos de izquierda a derecha: primero 48 ÷ 6 = 8.', '8 × 2 + 5')}
+    ${paso(2, 'Ahora la multiplicación: 8 × 2 = 16.', '16 + 5')}
+    ${paso(3, 'Al final la suma: 16 + 5 = 21.', '21')}
+  </ol>
+  <p class="comprobacion"><strong>Comprobación:</strong> 21 − 5 = 16; 16 ÷ 2 = 8; 8 × 6 = 48. Volvemos al número del inicio.</p>
+  <p class="respuesta"><strong>Respuesta:</strong> el resultado es 21.</p>
+</article>
+
+<article class="ejemplo">
+  <h4>Ejemplo 3</h4>
+  <p>Resuelve <span class="expr">3 × (12 − 4) + 20 ÷ (7 − 2)</span>.</p>
+  <ol class="pasos-solucion">
+    ${paso(1, 'Resolvemos los paréntesis: 12 − 4 = 8 y 7 − 2 = 5.', '3 × 8 + 20 ÷ 5')}
+    ${paso(2, 'Multiplicación y división, de izquierda a derecha: 3 × 8 = 24 y 20 ÷ 5 = 4.', '24 + 4')}
+    ${paso(3, 'La suma: 24 + 4 = 28.', '28')}
+  </ol>
+  <p class="comprobacion"><strong>Comprobación:</strong> con la propiedad distributiva, 3 × (12 − 4) = 3 × 12 − 3 × 4 = 36 − 12 = 24, igual que en el paso 2. Y 4 × 5 = 20 confirma la división.</p>
+  <p class="respuesta"><strong>Respuesta:</strong> el resultado es 28.</p>
+</article>
+
+<article class="ejemplo">
+  <h4>Ejemplo 4</h4>
+  <p>Resuelve <span class="expr">{40 − [5 + 3 × (9 − 6)]} ÷ 2</span>.</p>
+  <ol class="pasos-solucion">
+    ${paso(1, 'Empezamos por el paréntesis, que está más adentro: 9 − 6 = 3.', '{40 − [5 + 3 × 3]} ÷ 2')}
+    ${paso(2, 'Ahora el corchete, respetando la escalera: 3 × 3 = 9 y 5 + 9 = 14.', '{40 − 14} ÷ 2')}
+    ${paso(3, 'Ahora la llave: 40 − 14 = 26.', '26 ÷ 2')}
+    ${paso(4, 'Al final la división: 26 ÷ 2 = 13.', '13')}
+  </ol>
+  <p class="comprobacion"><strong>Comprobación:</strong> 13 × 2 = 26 y 26 + 14 = 40. Volvemos al número que estaba dentro de la llave.</p>
+  <p class="respuesta"><strong>Respuesta:</strong> el resultado es 13.</p>
+</article>
+
+<article class="ejemplo">
+  <h4>Ejemplo 5</h4>
+  <p>En un juego, Tomás gana 3 rondas de 12 puntos cada una y 2 rondas de 5 puntos cada una. Luego pierde 9 puntos por una penalidad. ¿Cuántos puntos tiene al final?</p>
+  <ol class="pasos-solucion">
+    ${paso(1, 'Escribimos el problema como una sola expresión: lo que gana en las rondas de 12, más lo que gana en las rondas de 5, menos la penalidad.', '3 × 12 + 2 × 5 − 9')}
+    ${paso(2, 'Las multiplicaciones: 3 × 12 = 36 y 2 × 5 = 10.', '36 + 10 − 9')}
+    ${paso(3, 'Suma y resta de izquierda a derecha: 36 + 10 = 46 y 46 − 9 = 37.', '37')}
+  </ol>
+  <p class="comprobacion"><strong>Comprobación:</strong> si le devolvemos los 9 puntos, tendría 37 + 9 = 46, que es lo que ganó: 36 + 10 = 46.</p>
+  <p class="respuesta"><strong>Respuesta:</strong> Tomás tiene 37 puntos al final.</p>
+</article>
+
+<article class="ejemplo">
+  <h4>Ejemplo 6</h4>
+  <p>Una ciclista recorre cada día 15 km de ida y 12 km de vuelta. ¿Cuántos kilómetros recorre en 4 días?</p>
+  <ol class="pasos-solucion">
+    ${paso(1, 'Cada día recorre 15 + 12 km, y eso se repite 4 veces. La suma va entre paréntesis porque debe hacerse antes de multiplicar.', '4 × (15 + 12)')}
+    ${paso(2, 'El paréntesis: 15 + 12 = 27.', '4 × 27')}
+    ${paso(3, 'La multiplicación: 4 × 27 = 108.', '108')}
+  </ol>
+  <p class="comprobacion"><strong>Comprobación:</strong> con la propiedad distributiva, 4 × 15 + 4 × 12 = 60 + 48 = 108.</p>
+  <p class="respuesta"><strong>Respuesta:</strong> la ciclista recorre 108 km en 4 días.</p>
+</article>
+`;
+
+// ---------- Practica ----------
+// tipo 'numero': se escribe la respuesta. tipo 'opcion': se elige (la primera opción de la lista es la correcta; se baraja al mostrar).
+// expr/valor: se comprueban con el programa. otras: valores de las opciones incorrectas que también son expresiones.
+export const PRACTICA = {
+  bronce: [
+    { tipo: 'numero', enunciado: 'Resuelve <span class="expr">7 + 2 × 5</span>', expr: '7 + 2 × 5', valor: 17,
+      pista: 'Primero la multiplicación, después la suma.', solucion: '2 × 5 = 10; luego 7 + 10 = 17.' },
+    { tipo: 'opcion', enunciado: '¿Cuánto es <span class="expr">18 − 3 × 4</span>?', opciones: ['6', '60', '14'], expr: '18 − 3 × 4', valor: 6,
+      pista: 'La multiplicación va antes que la resta.', solucion: '3 × 4 = 12; luego 18 − 12 = 6.' },
+    { tipo: 'numero', enunciado: 'Resuelve <span class="expr">40 ÷ 8 + 3</span>', expr: '40 ÷ 8 + 3', valor: 8,
+      pista: 'Primero la división, después la suma.', solucion: '40 ÷ 8 = 5; luego 5 + 3 = 8.' },
+    { tipo: 'opcion', enunciado: '¿Cuánto es <span class="expr">9 + 12 ÷ 3</span>?', opciones: ['13', '7', '21'], expr: '9 + 12 ÷ 3', valor: 13,
+      pista: 'La división va antes que la suma.', solucion: '12 ÷ 3 = 4; luego 9 + 4 = 13.' },
+    { tipo: 'numero', enunciado: 'Resuelve <span class="expr">50 − 20 + 5</span>', expr: '50 − 20 + 5', valor: 35,
+      pista: 'Resta y suma están en el mismo escalón: ve de izquierda a derecha.', solucion: '50 − 20 = 30; luego 30 + 5 = 35.' },
+    { tipo: 'opcion', enunciado: '¿Cuánto es <span class="expr">36 ÷ 6 × 3</span>?', opciones: ['18', '2', '12'], expr: '36 ÷ 6 × 3', valor: 18,
+      pista: 'División y multiplicación están en el mismo escalón: ve de izquierda a derecha.', solucion: '36 ÷ 6 = 6; luego 6 × 3 = 18.' },
+    { tipo: 'numero', enunciado: 'Resuelve <span class="expr">6 × 4 − 10 ÷ 2</span>', expr: '6 × 4 − 10 ÷ 2', valor: 19,
+      pista: 'Haz la multiplicación y la división antes que la resta.', solucion: '6 × 4 = 24 y 10 ÷ 2 = 5; luego 24 − 5 = 19.' },
+    { tipo: 'opcion', enunciado: '¿Cuánto es <span class="expr">25 + 5 × 3 − 10</span>?', opciones: ['30', '80', '40'], expr: '25 + 5 × 3 − 10', valor: 30,
+      pista: 'Primero la multiplicación; después suma y resta de izquierda a derecha.', solucion: '5 × 3 = 15; luego 25 + 15 = 40 y 40 − 10 = 30.' },
+    { tipo: 'numero', enunciado: 'Resuelve <span class="expr">100 − 4 × 9 + 6</span>', expr: '100 − 4 × 9 + 6', valor: 70,
+      pista: 'Primero la multiplicación; después resta y suma de izquierda a derecha.', solucion: '4 × 9 = 36; luego 100 − 36 = 64 y 64 + 6 = 70.' },
+    { tipo: 'opcion', enunciado: '¿Cuánto es <span class="expr">8 × 5 ÷ 4 + 1</span>?', opciones: ['11', '8', '10'], expr: '8 × 5 ÷ 4 + 1', valor: 11,
+      pista: 'Multiplicación y división de izquierda a derecha; la suma va al final.', solucion: '8 × 5 = 40; 40 ÷ 4 = 10; luego 10 + 1 = 11.' },
+  ],
+  plata: [
+    { tipo: 'numero', enunciado: 'Resuelve <span class="expr">5 × (8 − 3) − 12 ÷ 4</span>', expr: '5 × (8 − 3) − 12 ÷ 4', valor: 22,
+      pista: 'Empieza por el paréntesis.', solucion: '8 − 3 = 5; 5 × 5 = 25 y 12 ÷ 4 = 3; luego 25 − 3 = 22.' },
+    { tipo: 'opcion', enunciado: '¿Cuánto es <span class="expr">(14 + 6) ÷ 4 × 3</span>?', opciones: ['15', '5', '60'], expr: '(14 + 6) ÷ 4 × 3', valor: 15,
+      pista: 'Después del paréntesis, división y multiplicación de izquierda a derecha.', solucion: '14 + 6 = 20; 20 ÷ 4 = 5; luego 5 × 3 = 15.' },
+    { tipo: 'opcion', enunciado: '¿Qué operación se hace primero en <span class="expr">30 − [4 + 2 × (7 − 3)]</span>?', opciones: ['7 − 3', '2 × 7', '30 − 4'], expr: '30 − [4 + 2 × (7 − 3)]', valor: 18,
+      pista: 'Busca el signo de agrupación que está más adentro.', solucion: 'Primero 7 − 3 = 4. Luego 2 × 4 = 8, 4 + 8 = 12 y 30 − 12 = 18.' },
+    { tipo: 'numero', enunciado: 'Resuelve <span class="expr">[18 − (2 + 4)] × 3</span>', expr: '[18 − (2 + 4)] × 3', valor: 36,
+      pista: 'Paréntesis, luego corchete, luego la multiplicación.', solucion: '2 + 4 = 6; 18 − 6 = 12; luego 12 × 3 = 36.' },
+    { tipo: 'numero', enunciado: 'Resuelve <span class="expr">7 × [10 − (12 ÷ 4)]</span>', expr: '7 × [10 − (12 ÷ 4)]', valor: 49,
+      pista: 'Empieza por el paréntesis, que está más adentro.', solucion: '12 ÷ 4 = 3; 10 − 3 = 7; luego 7 × 7 = 49.' },
+    { tipo: 'opcion', enunciado: '¿Cuánto es <span class="expr">60 ÷ (2 + 3) − 2 × 4</span>?', opciones: ['4', '40', '25'], expr: '60 ÷ (2 + 3) − 2 × 4', valor: 4,
+      pista: 'Después del paréntesis, la división y la multiplicación van antes que la resta.', solucion: '2 + 3 = 5; 60 ÷ 5 = 12 y 2 × 4 = 8; luego 12 − 8 = 4.' },
+    { tipo: 'numero', enunciado: 'Resuelve <span class="expr">(9 + 6) × (11 − 7)</span>', expr: '(9 + 6) × (11 − 7)', valor: 60,
+      pista: 'Resuelve cada paréntesis y luego multiplica.', solucion: '9 + 6 = 15 y 11 − 7 = 4; luego 15 × 4 = 60.' },
+    { tipo: 'opcion', enunciado: '¿Qué operación se hace primero en <span class="expr">48 ÷ 6 × 2</span>?', opciones: ['48 ÷ 6', '6 × 2', 'Da lo mismo'], expr: '48 ÷ 6 × 2', valor: 16, otras: [['48 ÷ (6 × 2)', 4]],
+      pista: 'División y multiplicación están en el mismo escalón.', solucion: 'Se va de izquierda a derecha: 48 ÷ 6 = 8 y 8 × 2 = 16. No da lo mismo: 48 ÷ (6 × 2) sería 4.' },
+    { tipo: 'numero', enunciado: 'Resuelve <span class="expr">[5 × 6 − (8 + 7)] ÷ 3</span>', expr: '[5 × 6 − (8 + 7)] ÷ 3', valor: 5,
+      pista: 'Dentro del corchete, primero el paréntesis y luego la multiplicación.', solucion: '8 + 7 = 15; 5 × 6 = 30; 30 − 15 = 15; luego 15 ÷ 3 = 5.' },
+    { tipo: 'opcion', enunciado: '¿Cuánto es <span class="expr">4 × [3 + 5 × (6 − 4)]</span>?', opciones: ['52', '64', '22'], expr: '4 × [3 + 5 × (6 − 4)]', valor: 52,
+      pista: 'Dentro del corchete también se multiplica antes de sumar.', solucion: '6 − 4 = 2; 5 × 2 = 10; 3 + 10 = 13; luego 4 × 13 = 52.' },
+  ],
+  oro: [
+    { tipo: 'numero', enunciado: 'Resuelve <span class="expr">{2 × [18 − (4 + 2) × 2] + 6} ÷ 3</span>', expr: '{2 × [18 − (4 + 2) × 2] + 6} ÷ 3', valor: 6,
+      pista: 'De adentro hacia afuera: paréntesis, corchete, llave y al final la división.', solucion: '4 + 2 = 6; 6 × 2 = 12; 18 − 12 = 6; 2 × 6 = 12; 12 + 6 = 18; luego 18 ÷ 3 = 6.' },
+    { tipo: 'numero', enunciado: 'En la tienda del colegio, Valeria compra 3 cuadernos de 7 monedas cada uno y 4 lápices de 2 monedas cada uno. Paga con 50 monedas. ¿Cuántas monedas recibe de vuelto?', expr: '50 − (3 × 7 + 4 × 2)', valor: 21,
+      pista: 'Calcula primero cuánto gasta en total: 3 × 7 + 4 × 2. Luego réstalo de 50.', solucion: '50 − (3 × 7 + 4 × 2) = 50 − (21 + 8) = 50 − 29 = 21. Recibe 21 monedas de vuelto.' },
+    { tipo: 'numero', enunciado: 'En un partido de básquet, un equipo anotó 12 canastas de 2 puntos, 5 triples de 3 puntos y 9 tiros libres de 1 punto. ¿Cuántos puntos anotó en total?', expr: '12 × 2 + 5 × 3 + 9 × 1', valor: 48,
+      pista: 'Multiplica cada tipo de tiro por sus puntos y luego suma.', solucion: '12 × 2 + 5 × 3 + 9 × 1 = 24 + 15 + 9 = 48 puntos.' },
+    { tipo: 'numero', enunciado: 'Un bus sale con 38 pasajeros. En la primera parada bajan 9 y suben 14. En la segunda parada bajan 21. ¿Cuántos pasajeros quedan en el bus?', expr: '38 − 9 + 14 − 21', valor: 22,
+      pista: 'Sigue el orden del viaje: resta los que bajan y suma los que suben, de izquierda a derecha.', solucion: '38 − 9 + 14 − 21: 38 − 9 = 29; 29 + 14 = 43; 43 − 21 = 22 pasajeros.' },
+    { tipo: 'opcion', enunciado: '¿Dónde van los paréntesis para que <span class="expr">2 × 5 + 3 × 4</span> dé 64?', opciones: ['2 × (5 + 3) × 4', '(2 × 5 + 3) × 4', '2 × 5 + (3 × 4)'], expr: '2 × (5 + 3) × 4', valor: 64, otras: [['(2 × 5 + 3) × 4', 52], ['2 × 5 + (3 × 4)', 22]],
+      pista: 'Prueba cada opción: resuelve primero lo que está entre paréntesis.', solucion: '2 × (5 + 3) × 4 = 2 × 8 × 4 = 64. Las otras dan 52 y 22.' },
+    { tipo: 'opcion', enunciado: 'Andrés resolvió <span class="expr">18 − 6 ÷ 3</span> y obtuvo 4. ¿Cuál fue su error?', opciones: ['Restó antes de dividir; lo correcto es 16', 'Dividió antes de restar; lo correcto es 4', 'No tiene ningún error'], expr: '18 − 6 ÷ 3', valor: 16, otras: [['(18 − 6) ÷ 3', 4]],
+      pista: '¿Qué va primero, la división o la resta?', solucion: 'La división va antes que la resta: 6 ÷ 3 = 2 y 18 − 2 = 16. Andrés hizo (18 − 6) ÷ 3 = 4.' },
+    { tipo: 'numero', enunciado: 'Una profesora tiene 5 cajas con 24 plumones cada una. Reparte todos los plumones en partes iguales entre 8 grupos. ¿Cuántos plumones recibe cada grupo?', expr: '5 × 24 ÷ 8', valor: 15,
+      pista: 'Primero calcula cuántos plumones hay en total y luego reparte.', solucion: '5 × 24 ÷ 8 = 120 ÷ 8 = 15 plumones por grupo.' },
+    { tipo: 'numero', enunciado: 'En un videojuego, Sofía abre 6 cofres con 25 monedas cada uno. Gasta 40 monedas en una armadura y reparte lo que le queda en partes iguales con su hermano. ¿Cuántas monedas recibe cada uno?', expr: '(6 × 25 − 40) ÷ 2', valor: 55,
+      pista: 'Lo que le queda va entre paréntesis, porque se calcula antes de repartir.', solucion: '(6 × 25 − 40) ÷ 2 = (150 − 40) ÷ 2 = 110 ÷ 2 = 55 monedas para cada uno.' },
+    { tipo: 'numero', enunciado: 'Para un cumpleaños se preparan 4 jarras de jugo que alcanzan para 6 vasos cada una y 3 botellas que alcanzan para 8 vasos cada una. Si cada invitado toma 2 vasos, ¿para cuántos invitados alcanza?', expr: '(4 × 6 + 3 × 8) ÷ 2', valor: 24,
+      pista: 'Calcula primero el total de vasos y luego divide entre 2.', solucion: '(4 × 6 + 3 × 8) ÷ 2 = (24 + 24) ÷ 2 = 48 ÷ 2 = 24 invitados.' },
+    { tipo: 'opcion', enunciado: 'Un club de fútbol compra 3 pelotas de 45 monedas cada una y 2 redes de 30 monedas cada una. Cinco entrenadores pagan la compra en partes iguales. ¿Qué expresión calcula cuánto paga cada uno?', opciones: ['(3 × 45 + 2 × 30) ÷ 5', '3 × 45 + 2 × 30 ÷ 5', '3 × (45 + 2) × 30 ÷ 5'], expr: '(3 × 45 + 2 × 30) ÷ 5', valor: 39, otras: [['3 × 45 + 2 × 30 ÷ 5', 147], ['3 × (45 + 2) × 30 ÷ 5', 846]],
+      pista: 'Primero se calcula el total de la compra y después se reparte entre los cinco.', solucion: '(3 × 45 + 2 × 30) ÷ 5 = (135 + 60) ÷ 5 = 195 ÷ 5 = 39 monedas cada uno.' },
+  ],
+};

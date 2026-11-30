@@ -5,6 +5,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ZONAS, GRADOS } from './datos-1ro.mjs';
+import * as T1 from './temas/que-se-resuelve-primero.mjs';
+
+// Temas ya publicados (con contenido completo y verificado).
+const TEMAS_LISTOS = [{ zona: 'aritmetica', modulo: T1, n: 1, siguiente: 'Multiplicar a lo grande' }];
+for (const t of TEMAS_LISTOS) {
+  const z = ZONAS.find((x) => x.slug === t.zona);
+  const tema = z.unidades.flatMap((u) => u.temas).find((x) => x.titulo === t.modulo.TEMA.titulo);
+  if (!tema) throw new Error('Tema no encontrado en la lista: ' + t.modulo.TEMA.titulo);
+  tema.ruta = `1ro/${z.slug}/${t.modulo.TEMA.slug}/`;
+}
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -124,12 +134,14 @@ const etiquetaEstado = (estado) => estado === 'preparacion'
   ? '<span class="etiqueta etiqueta-preparacion">En preparación</span>'
   : '<span class="etiqueta etiqueta-pronto">Próximamente</span>';
 
-function tarjetaTema(tema, n, estado) {
-  return `<li class="tema${estado === 'proximamente' ? ' pronto' : ''}">
-  <span class="titulo-playmath"><span class="num">${n}.</span>${esc(tema.titulo)}</span>
+function tarjetaTema(tema, n, estado, href) {
+  const etiquetas = (tema.nivelMas ? '<span class="etiqueta etiqueta-nivel" title="Tema de ampliación: va más allá del programa oficial de 1.°">Nivel +</span>' : '')
+    + (href ? '<span class="etiqueta etiqueta-disponible">Disponible</span>' : '');
+  const dentro = `<span class="titulo-playmath"><span class="num">${n}.</span>${esc(tema.titulo)}</span>
   <span class="nombre-formal">${esc(tema.formal)}</span>
-  ${tema.nivelMas ? '<div class="etiquetas"><span class="etiqueta etiqueta-nivel" title="Tema de ampliación: va más allá del programa oficial de 1.°">Nivel +</span></div>' : ''}
-</li>`;
+  ${etiquetas ? `<div class="etiquetas">${etiquetas}</div>` : ''}`;
+  if (href) return `<li><a class="tema tema-enlace" href="${href}">${dentro}</a></li>`;
+  return `<li class="tema${estado === 'proximamente' ? ' pronto' : ''}">${dentro}</li>`;
 }
 
 // ---------- Páginas ----------
@@ -194,6 +206,10 @@ ${grados}
     const total = z.unidades.reduce((a, u) => a + u.temas.length, 0);
     let estado;
     if (z.especial === 'trigonometria') estado = '<span class="etiqueta etiqueta-pronto">Desde 3.°</span>';
+    else if (z.unidades.some((u) => u.temas.some((t) => t.ruta))) {
+      const k = z.unidades.flatMap((u) => u.temas).filter((t) => t.ruta).length;
+      estado = `<span class="etiqueta etiqueta-disponible">${k === 1 ? '1 tema disponible' : k + ' temas disponibles'}</span>`;
+    }
     else if (z.unidades.some((u) => u.estado === 'preparacion')) estado = '<span class="etiqueta etiqueta-preparacion">Unidad 1 en preparación</span>';
     else estado = '<span class="etiqueta etiqueta-pronto">Próximamente</span>';
     const cuenta = total ? `<p>${total} temas · ${esc(z.lema)}</p>` : `<p>${esc(z.lema)}</p>`;
@@ -232,13 +248,13 @@ for (const z of ZONAS) {
   } else {
     let n = 0;
     const unidades = z.unidades.map((u) => {
-      const temas = u.temas.map((t) => tarjetaTema(t, ++n, u.estado)).join('\n');
+      const temas = u.temas.map((t) => tarjetaTema(t, ++n, u.estado, t.ruta ? e(t.ruta) : null)).join('\n');
       const cab = u.nombre ? `<div class="unidad-cabecera"><h2>${esc(u.nombre)}</h2>${etiquetaEstado(u.estado)}</div>` : '';
       return `<div class="unidad">${cab}<ul class="lista-temas">\n${temas}\n</ul></div>`;
     }).join('\n');
     const introZona = `<p class="intro">${esc(z.lema)}</p>`;
     const nota = z.slug === 'aritmetica'
-      ? '<div class="aviso aviso-amarillo"><p>Estamos preparando la <strong>Unidad 1</strong> completa: Reto 10 s, Aprende y Practica gratis en cada tema. Las Unidades 2 a 4 llegan después.</p></div>'
+      ? '<div class="aviso aviso-amarillo"><p>¡Ya puedes estudiar el primer tema de la <strong>Unidad 1</strong>! Los otros cinco están en preparación y las Unidades 2 a 4 llegan después.</p></div>'
       : '<div class="aviso"><p>Esta zona se abrirá en una próxima etapa. Ya puedes ver los temas que tendrá.</p></div>';
     cuerpo = `
 <section class="seccion"><div class="contenedor">
@@ -250,6 +266,80 @@ for (const z of ZONAS) {
   }
   paginas.push({ ruta, html: pagina({ ruta, titulo: `${z.nombre} · 1.° de secundaria`, descripcion: `${z.nombre} para 1.° de secundaria en PlayMath. ${z.lema}`, cuerpo,
     migas: [{ ruta: '', texto: 'Inicio' }, { ruta: '1ro/', texto: '1.° de secundaria' }, { ruta, texto: z.nombre }] }) });
+}
+
+// Páginas de tema
+const DESC_NIVELES = {
+  bronce: 'Dos o tres operaciones, sin signos de agrupación.',
+  plata: 'Con paréntesis y corchetes.',
+  oro: 'Llaves, expresiones largas y problemas de la vida diaria.',
+};
+for (const t of TEMAS_LISTOS) {
+  const M = t.modulo;
+  const z = ZONAS.find((x) => x.slug === t.zona);
+  const ruta = `1ro/${z.slug}/${M.TEMA.slug}/`;
+  const e = (h) => enlace(ruta, h);
+  const datosJs = {
+    tema: { id: M.TEMA.id, titulo: M.TEMA.titulo, url: ruta },
+    retos: M.RETOS.map((r) => ({ pregunta: r.pregunta, opciones: r.opciones, correcta: r.correcta, explicacion: nwEcuaciones(r.explicacion) })),
+    practica: Object.fromEntries(Object.entries(M.PRACTICA).map(([k, v]) => [k, v.map((q) => ({ tipo: q.tipo, enunciado: q.enunciado, opciones: q.opciones, valor: q.valor, pista: nwEcuaciones(q.pista), solucion: nwEcuaciones(q.solucion) }))])),
+    medallas: { bronce: medalla('bronce'), plata: medalla('plata'), oro: medalla('oro') },
+    descripcionNiveles: DESC_NIVELES,
+  };
+  const json = JSON.stringify(datosJs).replace(/</g, '\\u003c');
+  const indice = [...M.APRENDE.matchAll(/<h3 id="([^"]+)">([^<]+)<\/h3>/g)].map((m) => `<li><a href="#${m[1]}">${m[2]}</a></li>`).join('');
+  const cuerpo = `
+<div class="contenedor">
+  <header class="tema-cabecera">
+    <p class="antetitulo">Aritmética · Unidad 1 · Tema ${t.n}</p>
+    <h1 class="titulo-tema">${esc(M.TEMA.titulo)}</h1>
+    <p class="nombre-formal-grande">${esc(M.TEMA.formal)}</p>
+    <nav class="secciones-tema" aria-label="Partes del tema"><ul>
+      <li><a href="#reto">${ICONOS.reto}Reto 10 s</a></li>
+      <li><a href="#aprende">${ICONOS.aprende}Aprende</a></li>
+      <li><a href="#practica">${ICONOS.practica}Practica</a></li>
+      <li><a href="#material">${ICONOS.candado}Material completo</a></li>
+    </ul></nav>
+  </header>
+
+  <section id="reto" class="parte">
+    <h2>Reto 10 s</h2>
+    <div class="reto-caja" id="reto-juego"><noscript><p>Para jugar el Reto 10 s, activa JavaScript en tu navegador.</p></noscript></div>
+  </section>
+
+  <section id="aprende" class="parte">
+    <h2>Aprende</h2>
+    <nav class="indice-aprende" aria-label="En esta sección"><p>En esta sección:</p><ul>${indice}</ul></nav>
+    <div class="contenido-aprende">${M.APRENDE}</div>
+  </section>
+
+  <section id="practica" class="parte">
+    <h2>Practica</h2>
+    <p class="intro">Elige un nivel. Cada ronda tiene 10 preguntas. Si te equivocas, verás una pista y podrás intentarlo otra vez. Con ${8} o más aciertos al primer intento ganas la medalla.</p>
+    <div id="practica-juego"><noscript><p>Para practicar, activa JavaScript en tu navegador.</p></noscript></div>
+  </section>
+
+  <section id="material" class="parte">
+    <h2>Material completo</h2>
+    <div class="tarjeta material-bloqueado">
+      ${ICONOS.candado}
+      <div>
+        <p><strong>Para ir más lejos:</strong> ficha interactiva, ficha imprimible en PDF, solucionario, prueba diagnóstica, evaluación, video y problemas avanzados.</p>
+        <p>Estará disponible cuando la Unidad 1 esté completa.</p>
+        <a href="${e('material-completo/')}">Cómo obtener el Material completo</a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tema-navegacion" aria-label="Otros temas">
+    <a class="boton boton-secundario" href="${e('1ro/' + z.slug + '/')}">Volver a ${esc(z.nombre)}</a>
+    <p>Siguiente tema: <strong>${esc(t.siguiente)}</strong> <span class="etiqueta etiqueta-preparacion">En preparación</span></p>
+  </nav>
+</div>
+<script type="application/json" id="datos-tema">${json}</script>
+<script src="${recurso(ruta, 'assets/js/tema.js')}" defer></script>`;
+  paginas.push({ ruta, html: pagina({ ruta, titulo: `${M.TEMA.titulo} ${M.TEMA.formal}`, descripcion: M.TEMA.descripcion, cuerpo,
+    migas: [{ ruta: '', texto: 'Inicio' }, { ruta: '1ro/', texto: '1.° de secundaria' }, { ruta: `1ro/${z.slug}/`, texto: z.nombre }, { ruta, texto: M.TEMA.titulo }] }) });
 }
 
 // Mi progreso
@@ -357,12 +447,23 @@ for (const z of ZONAS) {
   paginas.push({ ruta, html: pagina({ ruta, titulo: 'Quién soy', descripcion: 'Conoce al Prof. Marcos Vergara, especialista en Pedagogía Matemática y creador de PlayMath.', cuerpo, migas: [{ ruta: '', texto: 'Inicio' }, { ruta, texto: 'Quién soy' }] }) });
 }
 
+// Igualdades: cada tramo («20 − 5», «= 15») se mantiene en una sola línea; solo se corta antes de «=».
+function nwEcuaciones(txt) {
+  return txt.replace(/[\d(\[{][\d +×÷−()\[\]{}]*(?:= *[\d(\[{][\d +×÷−()\[\]{}]*)+/g, (m) => {
+    const fin = m.match(/\s*$/)[0];
+    const partes = m.trimEnd().split('=').map((x) => x.trim());
+    return partes.map((x, k) => `<span class="nw">${k ? '= ' : ''}${x}</span>`).join(' ') + fin;
+  });
+}
 // Evita cortes de línea feos: «3.°» y «Nivel +» siempre juntos (solo en el texto visible).
 function pulir(html) {
   const i = html.indexOf('<body>');
-  const cuerpo = html.slice(i).replace(/>([^<]+)</g, (m, txt) => '>' + txt
+  const texto = (txt) => nwEcuaciones(txt)
     .replace(/(\d)\.°/g, '<span class="nw">$1.°</span>')
-    .replace(/Nivel \+/g, 'Nivel\u00A0+') + '<');
+    .replace(/Nivel \+/g, 'Nivel +');
+  const cuerpo = html.slice(i).split(/(<script[\s\S]*?<\/script>)/)
+    .map((parte) => parte.startsWith('<script') ? parte : parte.replace(/>([^<]+)</g, (m, txt) => '>' + texto(txt) + '<'))
+    .join('');
   return html.slice(0, i) + cuerpo;
 }
 for (const p of paginas) p.html = pulir(p.html);
