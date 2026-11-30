@@ -28,6 +28,7 @@ const wa = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 const REDES = [
   { nombre: 'YouTube', url: 'https://youtube.com/@playmath-facil' },
   { nombre: 'Instagram', url: 'https://instagram.com/playmathprofmarcos' },
+  { nombre: 'TikTok', url: 'https://www.tiktok.com/@playmathprofmarcos333' },
 ];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
