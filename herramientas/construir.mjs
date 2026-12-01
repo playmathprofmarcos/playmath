@@ -55,8 +55,6 @@ function enlace(desde, hacia) {
 const recurso = (desde, archivo) => '../'.repeat(desde.split('/').filter(Boolean).length) + archivo;
 
 const MENU = [
-  { ruta: '', texto: 'Inicio' },
-  { ruta: '1ro/', texto: '1.° de secundaria' },
   { ruta: 'mi-progreso/', texto: 'Mi progreso' },
   { ruta: 'material-completo/', texto: 'Material completo' },
   { ruta: 'para-padres/', texto: 'Para padres' },
@@ -66,7 +64,14 @@ const MENU = [
 function pagina({ ruta, titulo, descripcion, cuerpo, migas = [] }) {
   const r = (a) => recurso(ruta, a);
   const e = (h) => enlace(ruta, h);
-  const items = MENU.map((m) => `<li><a href="${e(m.ruta)}"${m.ruta === ruta ? ' aria-current="page"' : ''}>${m.texto}</a></li>`).join('');
+  const actual = (destino) => (ruta === destino || (destino && ruta.startsWith(destino) && destino !== '1ro/')) ? ' aria-current="page"' : '';
+  const pronto = '<span class="pronto" aria-hidden="true">pronto</span><span class="sr-only"> (próximamente)</span>';
+  const items = MENU.map((m) => `<li><a href="${e(m.ruta)}"${actual(m.ruta)}>${m.texto}</a></li>`).join('');
+  const grados = GRADOS.map((g) => g.activo
+    ? `<li><a href="${e(g.slug + '/')}"${ruta === g.slug + '/' ? ' aria-current="page"' : ''}>${g.corto === 'Pre' ? 'Pre' : g.corto + '<span class="sufijo"> sec.</span>'}</a></li>`
+    : `<li><span class="inactivo">${g.corto === 'Pre' ? 'Pre' : g.corto + '<span class="sufijo"> sec.</span>'}${pronto}</span></li>`).join('');
+  const conTemas = new Set(TEMAS_LISTOS.map((t) => t.zona));
+  const zonas = ZONAS.map((z) => `<li><a href="${e('1ro/' + z.slug + '/')}"${actual('1ro/' + z.slug + '/')}>${z.nombre}${conTemas.has(z.slug) ? '' : pronto}</a></li>`).join('');
   const tituloCompleto = (ruta === '' && titulo === 'Inicio') ? 'PlayMath · Biblioteca virtual de matemática' : `${titulo} · PlayMath`;
   const htmlMigas = migas.length ? `<nav class="migas" aria-label="Estás en"><ol>${migas.map((m, i) =>
     i === migas.length - 1 ? `<li aria-current="page">${esc(m.texto)}</li>` : `<li><a href="${e(m.ruta)}">${esc(m.texto)}</a></li>`).join('')}</ol></nav>` : '';
@@ -98,8 +103,15 @@ function pagina({ ruta, titulo, descripcion, cuerpo, migas = [] }) {
 <header class="cabecera">
   <div class="contenedor">
     <a class="marca" href="${e('')}"><img src="${r('assets/img/logo-playmath-240.png')}" alt="" width="44" height="44">${NOMBRE_MARCA}</a>
-    <nav class="menu-principal" aria-label="Menú principal"><ul>${items}</ul></nav>
-    <details class="menu-movil"><summary>Menú</summary><nav aria-label="Menú"><ul>${items}</ul></nav></details>
+    <div class="menu-principal">
+      <nav class="franja franja-grados" aria-label="Grados"><ul>${grados}${items}</ul></nav>
+      <nav class="franja franja-zonas" aria-label="Zonas de 1.° de secundaria"><ul>${zonas}</ul></nav>
+    </div>
+    <details class="menu-movil"><summary>Menú</summary><div class="menu-movil-panel">
+      <p class="menu-grupo">Grados</p><ul class="menu-lista">${grados}</ul>
+      <p class="menu-grupo">Zonas de 1.° de secundaria</p><ul class="menu-lista menu-zonas">${zonas}</ul>
+      <p class="menu-grupo">Más</p><ul class="menu-lista">${items}</ul>
+    </div></details>
   </div>
 </header>
 <main id="contenido">
