@@ -288,7 +288,7 @@ for (const t of TEMAS_LISTOS) {
   const datosJs = {
     tema: { id: M.TEMA.id, titulo: M.TEMA.titulo, url: ruta },
     retos: M.RETOS.map((r) => ({ pregunta: r.pregunta, opciones: r.opciones, correcta: r.correcta, explicacion: nwEcuaciones(r.explicacion) })),
-    practica: Object.fromEntries(Object.entries(M.PRACTICA).map(([k, v]) => [k, v.map((q) => ({ tipo: q.tipo, enunciado: q.enunciado, opciones: q.opciones, valor: q.valor, pista: nwEcuaciones(q.pista), solucion: nwEcuaciones(q.solucion) }))])),
+    practica: Object.fromEntries(Object.entries(M.PRACTICA).map(([k, v]) => [k, v.map(({ expr, otras, ...q }) => ({ ...q, pista: nwEcuaciones(q.pista), solucion: nwEcuaciones(q.solucion) }))])),
     medallas: { bronce: medalla('bronce'), plata: medalla('plata'), oro: medalla('oro') },
     descripcionNiveles: DESC_NIVELES,
     celebracion: { bronce: recurso(ruta, 'assets/img/leon-medalla-bronce.png'), plata: recurso(ruta, 'assets/img/leon-medalla-plata.png'), oro: recurso(ruta, 'assets/img/leon-medalla-oro.png'), reto: recurso(ruta, 'assets/img/leon-reto-logrado.png') },

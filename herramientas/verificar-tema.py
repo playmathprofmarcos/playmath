@@ -4,6 +4,7 @@ Uso: python3 herramientas/verificar-tema.py herramientas/temas/que-se-resuelve-p
 - Evalúa cada expresión con su valor declarado (fracciones exactas).
 - Exige divisiones exactas y restas que no den negativos (números naturales).
 - Comprueba que cada pregunta de opción tenga una sola respuesta correcta.
+- Revisa los tipos completar, aparear, ordenar, verdadero o falso, encontrar el error y paréntesis.
 - Busca en todos los textos cadenas «A = B = C» y comprueba que sean iguales
   (se omiten los ejemplos marcados como incorrectos).
 """
@@ -21,7 +22,7 @@ def normal(s):
              .replace('[', '(').replace(']', ')').replace('{', '(').replace('}', ')'))
 
 def evaluar(expr):
-    arbol = ast.parse(normal(expr), mode='eval')
+    arbol = ast.parse(normal(expr).strip(), mode='eval')
     def ev(n):
         if isinstance(n, ast.Expression): return ev(n.body)
         if isinstance(n, ast.Constant): return Fraction(n.value)
@@ -69,7 +70,49 @@ for nivel, preguntas in datos['PRACTICA'].items():
         d = f'Practica {nivel} {i}'
         comprobar(q['expr'], q['valor'], d); n += 1
         for e, v in q.get('otras', []): comprobar(e, v, d + ' (otra)'); n += 1
-        if q['tipo'] == 'opcion':
+        t = q['tipo']
+        if t not in ('numero', 'opcion', 'completar', 'aparear', 'ordenar', 'vf', 'error', 'parentesis'):
+            errores.append(f'{d}: tipo desconocido {t}')
+        if t == 'completar':
+            if q['plantilla'].count('{?}') != 1: errores.append(f'{d}: la plantilla debe tener un solo hueco')
+            linea = q['plantilla'].replace('{?}', str(q['valor']))
+            vals = [comprobar(x, evaluar(linea.split('=')[-1]), d + ' (completar)') for x in linea.split('=')]; n += 1
+        if t == 'aparear':
+            res = [v for _, v in q['pares']]
+            if len(set(res)) != len(res): errores.append(f'{d}: resultados repetidos')
+            for e, v in q['pares']: comprobar(e, v, d + ' (par)'); n += 1
+        if t in ('ordenar', 'error'):
+            pasos = q['pasos']
+            if len(set(pasos)) != len(pasos): errores.append(f'{d}: pasos repetidos')
+            for ps in pasos:
+                izq, der = ps.split('=')
+                comprobar(izq, evaluar(der), d + ' (paso)'); n += 1
+            final = evaluar(pasos[-1].split('=')[1])
+            if t == 'ordenar' and final != q['valor']: errores.append(f'{d}: el último paso no da {q["valor"]}')
+            if t == 'error':
+                if final == q['valor']: errores.append(f'{d}: el procedimiento con error llega al resultado correcto')
+                if not 0 <= q['mal'] < len(pasos): errores.append(f'{d}: índice de error fuera de rango')
+        if t == 'vf':
+            if not isinstance(q['verdadero'], bool): errores.append(f'{d}: falta verdadero o falso')
+        if t == 'parentesis':
+            nums, ops = q['numeros'], q['ops']
+            if len(ops) != len(nums) - 1: errores.append(f'{d}: números y operaciones no coinciden')
+            if len(set(nums)) != len(nums): errores.append(f'{d}: números repetidos')
+            ok = []
+            for a in range(len(nums)):
+                for c in range(a + 1, len(nums)):
+                    if a == 0 and c == len(nums) - 1: continue
+                    e = ''
+                    for k, x in enumerate(nums):
+                        if k: e += f' {ops[k-1]} '
+                        e += ('(' if k == a else '') + str(x) + (')' if k == c else '')
+                    try:
+                        if evaluar(e) == q['objetivo']: ok.append([a, c])
+                    except Exception:
+                        pass
+            if ok != sorted(q['correctas']): errores.append(f'{d}: paréntesis correctos {ok}, se declaró {q["correctas"]}')
+            if q['valor'] != q['objetivo']: errores.append(f'{d}: valor distinto del objetivo')
+        if t == 'opcion':
             ops = q['opciones']
             if len(set(ops)) != len(ops): errores.append(f'{d}: opciones repetidas')
             num = [o for o in ops if re.fullmatch(r'\d+', o)]
@@ -86,6 +129,7 @@ textos += [(f'Reto {i} explicación', r['explicacion']) for i, r in enumerate(da
 for nivel, preguntas in datos['PRACTICA'].items():
     for i, q in enumerate(preguntas, 1):
         textos += [(f'{nivel} {i} solución', q['solucion']), (f'{nivel} {i} pista', q['pista'])]
+        textos += [(f'{nivel} {i} paso', ps) for ps in q.get('pasos', []) if q['tipo'] == 'ordenar']
 cadenas = 0
 patron = re.compile(r'[\d(\[{][\d\s+×÷−()\[\]{}]*(?:=\s*[\d(\[{][\d\s+×÷−()\[\]{}]*)+')
 for donde, t in textos:

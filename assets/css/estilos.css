@@ -313,3 +313,26 @@ a.tema-enlace:hover { transform: translateY(-3px); }
 @media print { .secciones-tema, #reto, #practica, #material, .tema-navegacion, .indice-aprende { display: none !important; } }
 
 .celebracion { width: 100%; max-width: 330px; height: auto; margin: 0 auto 6px; }
+
+/* Tipos de pregunta en Practica */
+.pregunta-tipo { display: inline-block; margin: 0 0 8px; padding: 3px 12px; border-radius: 99px; background: var(--celeste-suave); color: var(--azul); font-weight: 900; font-size: .9rem; }
+.opciones-dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.opciones-pasos { grid-template-columns: 1fr; }
+.opciones-pasos .boton-opcion { text-align: left; font-size: 1.05rem; }
+.completar-linea { font-weight: 900; font-size: 1.25rem; color: var(--azul); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.completar-linea .hueco { font-family: inherit; font-size: 1.2rem; font-weight: 900; color: var(--magenta-texto); width: 5ch; padding: 6px 8px; border: 3px dashed var(--magenta-texto); border-radius: 10px; text-align: center; }
+.completar-linea .hueco:focus { outline: none; border-style: solid; box-shadow: 0 0 0 3px var(--celeste-suave); }
+.aparear { display: grid; gap: 10px; margin: 12px 0; }
+.aparear-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 8px 10px; border: 3px solid var(--borde); border-radius: 14px; }
+.aparear-fila.bien { border-color: #15703D; background: #D8F3E3; }
+.aparear-fila.mal { border-color: var(--magenta-texto); background: var(--magenta-suave); }
+.aparear-flecha { font-weight: 900; color: var(--magenta-texto); }
+.aparear select, .parentesis-fila select { font-family: inherit; font-size: 1.1rem; font-weight: 800; color: var(--azul); padding: 8px 10px; border: 3px solid var(--borde); border-radius: 12px; background: var(--blanco); min-width: 9ch; }
+.ordenar-titulo { font-weight: 900; margin: 12px 0 4px; }
+.ordenar-lista { margin: 0 0 8px; padding: 10px 10px 10px 2.2em; border: 3px dashed var(--borde); border-radius: 14px; font-weight: 800; color: var(--azul); }
+.ordenar-lista li { padding: 4px 0; }
+.ordenar-lista.bien { border-style: solid; border-color: #15703D; background: #D8F3E3; }
+.ordenar-vacio { color: var(--texto-suave, #4A5578); font-weight: 600; list-style: none; }
+.parentesis-fila { display: grid; grid-template-columns: 1fr auto; gap: 10px 12px; align-items: center; max-width: 520px; margin: 8px 0; }
+.parentesis-campo { font-weight: 800; }
+.opciones-pasos .boton-opcion.mal { text-decoration: none; }

@@ -9,6 +9,7 @@
   var NIVELES = { bronce: 'Bronce', plata: 'Plata', oro: 'Oro' };
   var ORDEN = ['bronce', 'plata', 'oro'];
   var MINIMO = 8;
+  var TIPOS = { opcion: 'Elige la respuesta', numero: 'Resuelve', completar: 'Completa', aparear: 'Une con su resultado', ordenar: 'Ordena los pasos', vf: 'Verdadero o falso', error: 'Encuentra el error', parentesis: 'Pon el paréntesis' };
 
   function leer() {
     try {
@@ -211,6 +212,7 @@
         var barra = el('div', 'barra-avance'); var r = el('span'); r.style.width = (i / preguntas.length * 100) + '%';
         barra.appendChild(r); cajaPractica.appendChild(barra);
         var tarjeta = el('div', 'pregunta-caja');
+        tarjeta.appendChild(el('p', 'pregunta-tipo', TIPOS[q.tipo] || 'Resuelve'));
         var enun = el('p', 'pregunta-enunciado', q.enunciado);
         enun.id = 'enunciado-actual';
         tarjeta.appendChild(enun);
@@ -243,41 +245,52 @@
             terminar(false);
           }
         };
-        if (q.tipo === 'opcion') {
-          var lista = el('div', 'opciones');
-          barajar(q.opciones.map(function (o, k) { return { texto: o, ok: k === 0 }; })).forEach(function (op) {
+        var aviso = function (texto) {
+          retro.className = 'retro retro-pista';
+          retro.innerHTML = texto;
+        };
+        // Botones de respuesta (opción múltiple, verdadero o falso, encontrar el error)
+        var botones = function (items, clase) {
+          var lista = el('div', 'opciones' + (clase ? ' ' + clase : ''));
+          items.forEach(function (op) {
             var b = el('button', 'boton-opcion');
             b.type = 'button';
             b.textContent = op.texto;
+            b.dataset.ok = op.ok ? '1' : '0';
             b.addEventListener('click', function () {
               corregir(op.ok, function (ok, fin) {
                 if (ok || fin) {
-                  lista.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
-                  lista.querySelectorAll('button').forEach(function (x) { if (x.dataset.ok === '1') x.classList.add('bien'); });
+                  lista.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.ok === '1') x.classList.add('bien'); });
                 }
                 if (!ok) { b.classList.add('mal'); b.disabled = true; }
               });
             });
-            b.dataset.ok = op.ok ? '1' : '0';
             lista.appendChild(b);
           });
           tarjeta.appendChild(lista);
-        } else {
-          var fila = el('div', 'fila-respuesta');
-          var etiqueta = el('label', '', 'Tu respuesta');
-          etiqueta.setAttribute('for', 'respuesta-num');
+        };
+        // Campo para escribir un número (resolver y completar)
+        var campoNumero = function (contenedor, etiquetaTexto, visible) {
           var campo = el('input');
           campo.id = 'respuesta-num';
           campo.type = 'text';
           campo.inputMode = 'numeric';
           campo.autocomplete = 'off';
           campo.setAttribute('aria-describedby', 'enunciado-actual');
-          var comprobar = boton('Comprobar');
+          if (visible) {
+            var etiqueta = el('label', '', etiquetaTexto);
+            etiqueta.setAttribute('for', 'respuesta-num');
+            contenedor.appendChild(etiqueta);
+          } else {
+            campo.setAttribute('aria-label', etiquetaTexto);
+          }
+          return campo;
+        };
+        var activarNumero = function (campo, comprobar) {
           var revisar = function () {
             var v = campo.value.replace(/\s+/g, '');
             if (!/^\d+$/.test(v)) {
-              retro.className = 'retro retro-pista';
-              retro.innerHTML = 'Escribe solo un número, sin letras ni signos. Por ejemplo: 25.';
+              aviso('Escribe solo un número, sin letras ni signos. Por ejemplo: 25.');
               campo.focus();
               return;
             }
@@ -288,9 +301,167 @@
           };
           comprobar.addEventListener('click', revisar);
           campo.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); if (!comprobar.disabled) revisar(); } });
-          fila.appendChild(etiqueta); fila.appendChild(campo); fila.appendChild(comprobar);
-          tarjeta.appendChild(fila);
           setTimeout(function () { campo.focus(); }, 0);
+        };
+
+        if (q.tipo === 'opcion') {
+          botones(barajar(q.opciones.map(function (o, k) { return { texto: o, ok: k === 0 }; })));
+        } else if (q.tipo === 'vf') {
+          botones([{ texto: 'Verdadero', ok: q.verdadero === true }, { texto: 'Falso', ok: q.verdadero === false }], 'opciones-dos');
+        } else if (q.tipo === 'error') {
+          botones(q.pasos.map(function (p, k) { return { texto: 'Paso ' + (k + 1) + ': ' + p, ok: k === q.mal }; }), 'opciones-pasos');
+        } else if (q.tipo === 'completar') {
+          var partes = q.plantilla.split('{?}');
+          var linea = el('p', 'completar-linea');
+          var campoC = campoNumero(null, 'Número que falta', false);
+          campoC.className = 'hueco';
+          linea.appendChild(document.createTextNode(partes[0]));
+          linea.appendChild(campoC);
+          linea.appendChild(document.createTextNode(partes[1] || ''));
+          tarjeta.appendChild(linea);
+          var filaC = el('div', 'botones');
+          var comprobarC = boton('Comprobar');
+          filaC.appendChild(comprobarC);
+          tarjeta.appendChild(filaC);
+          activarNumero(campoC, comprobarC);
+        } else if (q.tipo === 'aparear') {
+          var valores = barajar(q.pares.map(function (p) { return p[1]; }));
+          var selects = [];
+          var tabla = el('div', 'aparear');
+          q.pares.forEach(function (p, k) {
+            var fila = el('div', 'aparear-fila');
+            var exprA = el('span', 'expr', '');
+            exprA.textContent = p[0];
+            exprA.id = 'aparear-' + k;
+            var sel = el('select');
+            sel.setAttribute('aria-labelledby', 'aparear-' + k);
+            sel.appendChild(new Option('Elige el resultado', ''));
+            valores.forEach(function (v) { sel.appendChild(new Option(String(v), String(v))); });
+            sel.addEventListener('change', function () { fila.classList.remove('bien', 'mal'); });
+            fila.appendChild(exprA);
+            fila.appendChild(el('span', 'aparear-flecha', '→'));
+            fila.appendChild(sel);
+            tabla.appendChild(fila);
+            selects.push(sel);
+          });
+          tarjeta.appendChild(tabla);
+          var filaA = el('div', 'botones');
+          var comprobarA = boton('Comprobar');
+          filaA.appendChild(comprobarA);
+          tarjeta.appendChild(filaA);
+          comprobarA.addEventListener('click', function () {
+            if (selects.some(function (s) { return s.value === ''; })) { aviso('Elige un resultado para cada operación.'); return; }
+            var bienes = selects.map(function (s, k) { return parseInt(s.value, 10) === q.pares[k][1]; });
+            corregir(bienes.every(Boolean), function (ok, fin) {
+              selects.forEach(function (s, k) {
+                var f = s.parentNode;
+                f.classList.remove('bien', 'mal');
+                if (ok || fin) { s.value = String(q.pares[k][1]); s.disabled = true; f.classList.add('bien'); }
+                else f.classList.add(bienes[k] ? 'bien' : 'mal');
+              });
+              if (ok || fin) comprobarA.disabled = true;
+            });
+          });
+        } else if (q.tipo === 'ordenar') {
+          var mezcla;
+          do { mezcla = barajar(q.pasos.map(function (_, k) { return k; })); } while (mezcla.every(function (v, k) { return v === k; }));
+          var elegidos = [];
+          tarjeta.appendChild(el('p', 'ordenar-titulo', 'Pasos para tocar:'));
+          var pool = el('div', 'opciones opciones-pasos');
+          tarjeta.appendChild(pool);
+          tarjeta.appendChild(el('p', 'ordenar-titulo', 'Tu orden:'));
+          var orden = el('ol', 'ordenar-lista');
+          tarjeta.appendChild(orden);
+          var filaO = el('div', 'botones');
+          var comprobarO = boton('Comprobar');
+          var reiniciar = boton('Empezar de nuevo', 'boton-secundario');
+          filaO.appendChild(comprobarO); filaO.appendChild(reiniciar);
+          tarjeta.appendChild(filaO);
+          var pintar = function () {
+            pool.innerHTML = '';
+            mezcla.forEach(function (k) {
+              if (elegidos.indexOf(k) >= 0) return;
+              var b = el('button', 'boton-opcion');
+              b.type = 'button';
+              b.textContent = q.pasos[k];
+              b.addEventListener('click', function () { elegidos.push(k); pintar(); var sigB = pool.querySelector('button'); if (sigB) sigB.focus(); else comprobarO.focus(); });
+              pool.appendChild(b);
+            });
+            if (!pool.children.length) pool.appendChild(el('p', 'ordenar-vacio', 'Ya ordenaste todos los pasos.'));
+            orden.innerHTML = '';
+            if (!elegidos.length) orden.appendChild(el('li', 'ordenar-vacio', 'Aún no eliges ningún paso.'));
+            elegidos.forEach(function (k) { var li = el('li'); li.textContent = q.pasos[k]; orden.appendChild(li); });
+          };
+          reiniciar.addEventListener('click', function () { elegidos = []; pintar(); });
+          comprobarO.addEventListener('click', function () {
+            if (elegidos.length < q.pasos.length) { aviso('Toca todos los pasos antes de comprobar.'); return; }
+            var okO = elegidos.every(function (v, k) { return v === k; });
+            corregir(okO, function (ok, fin) {
+              if (ok || fin) {
+                elegidos = q.pasos.map(function (_, k) { return k; });
+                pintar();
+                orden.classList.add('bien');
+                comprobarO.disabled = true; reiniciar.disabled = true;
+                pool.innerHTML = '';
+              } else { elegidos = []; pintar(); }
+            });
+          });
+          pintar();
+        } else if (q.tipo === 'parentesis') {
+          var vista = el('p', 'completar-linea');
+          vista.setAttribute('aria-live', 'polite');
+          tarjeta.appendChild(vista);
+          var filaP = el('div', 'parentesis-fila');
+          var crear = function (texto, id) {
+            var cont = el('label', 'parentesis-campo');
+            cont.setAttribute('for', id);
+            cont.appendChild(el('span', '', texto));
+            var s = el('select');
+            s.id = id;
+            q.numeros.forEach(function (n, k) { s.appendChild(new Option(String(n), String(k))); });
+            filaP.appendChild(cont);
+            filaP.appendChild(s);
+            return s;
+          };
+          var abre = crear('Abre el paréntesis antes del número', 'par-abre');
+          var cierra = crear('Cierra el paréntesis después del número', 'par-cierra');
+          tarjeta.appendChild(filaP);
+          var dibujar = function () {
+            var a = parseInt(abre.value, 10), c = parseInt(cierra.value, 10), t = '';
+            q.numeros.forEach(function (n, k) {
+              if (k > 0) t += ' ' + q.ops[k - 1] + ' ';
+              if (k === a && a < c) t += '(';
+              t += n;
+              if (k === c && a < c) t += ')';
+            });
+            vista.textContent = t + ' = ' + q.objetivo;
+          };
+          abre.addEventListener('change', dibujar);
+          cierra.addEventListener('change', dibujar);
+          dibujar();
+          var filaB = el('div', 'botones');
+          var comprobarP = boton('Comprobar');
+          filaB.appendChild(comprobarP);
+          tarjeta.appendChild(filaB);
+          comprobarP.addEventListener('click', function () {
+            var a = parseInt(abre.value, 10), c = parseInt(cierra.value, 10);
+            if (a >= c) { aviso('El paréntesis debe abrir antes del número donde se cierra.'); return; }
+            if (a === 0 && c === q.numeros.length - 1) { aviso('Encierra solo una parte de la expresión, no toda.'); return; }
+            var okP = q.correctas.some(function (p) { return p[0] === a && p[1] === c; });
+            corregir(okP, function (ok, fin) {
+              if (ok || fin) {
+                abre.value = String(q.correctas[0][0]); cierra.value = String(q.correctas[0][1]); dibujar();
+                abre.disabled = true; cierra.disabled = true; comprobarP.disabled = true;
+              }
+            });
+          });
+        } else {
+          var fila = el('div', 'fila-respuesta');
+          var campo = campoNumero(fila, 'Tu respuesta', true);
+          var comprobar = boton('Comprobar');
+          fila.appendChild(campo); fila.appendChild(comprobar);
+          tarjeta.appendChild(fila);
+          activarNumero(campo, comprobar);
         }
         tarjeta.appendChild(retro);
         tarjeta.appendChild(acciones);
