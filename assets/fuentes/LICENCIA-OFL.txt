@@ -91,3 +91,9 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+---
+Fuentes adicionales usadas en PlayMath, todas con la licencia SIL Open Font License 1.1 (el mismo texto de arriba):
+- Fredoka, Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia-zz/Fredoka-One).
+- Luckiest Guy, Copyright 2010 Astigmatic (AOETI) (astigma@astigmatic.com).
+- Lilita One, Copyright 2011 Juan Montoreano (juan@remolacha.biz), with Reserved Font Name "Lilita".

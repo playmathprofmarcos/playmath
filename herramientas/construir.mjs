@@ -8,6 +8,9 @@ import crypto from 'node:crypto';
 import { ZONAS, GRADOS } from './datos-1ro.mjs';
 import * as T1 from './temas/que-se-resuelve-primero.mjs';
 
+// Nombre PlayMath con letras de juego: «Play» redondeada y «MATH» de colores. El texto real va oculto para lectores de pantalla.
+const NOMBRE_MARCA = '<span class="sr-only">PlayMath</span><span class="logo-texto" aria-hidden="true"><span class="m-play">Play</span><span class="m-math"><i>M</i><i>A</i><i>T</i><i>H</i></span></span>';
+
 // Versión corta de cada archivo para que el navegador no use una copia vieja al publicar cambios.
 const RAIZ_VER = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ver = (rel) => '?v=' + crypto.createHash('sha1').update(fs.readFileSync(path.join(RAIZ_VER, rel))).digest('hex').slice(0, 8);
@@ -94,7 +97,7 @@ function pagina({ ruta, titulo, descripcion, cuerpo, migas = [] }) {
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
   <div class="contenedor">
-    <a class="marca" href="${e('')}"><img src="${r('assets/img/logo-playmath-240.png')}" alt="" width="44" height="44"><span>Play<b>Math</b></span></a>
+    <a class="marca" href="${e('')}"><img src="${r('assets/img/logo-playmath-240.png')}" alt="" width="44" height="44">${NOMBRE_MARCA}</a>
     <nav class="menu-principal" aria-label="Menú principal"><ul>${items}</ul></nav>
     <details class="menu-movil"><summary>Menú</summary><nav aria-label="Menú"><ul>${items}</ul></nav></details>
   </div>
@@ -164,7 +167,7 @@ const paginas = [];
 <section class="portada">
   <div class="contenedor">
     <div>
-      <h1>Play<b>Math</b></h1>
+      <h1 class="h1-marca">${NOMBRE_MARCA}</h1>
       <p class="bajada">Biblioteca virtual de matemática del Prof. Marcos Vergara</p>
       <p>Explicaciones claras, retos y práctica para que aprender matemática deje de dar miedo. Sin cuentas y sin registro: entras y aprendes.</p>
       <div class="botones"><a class="boton boton-principal" href="${e('1ro/')}">Entrar a 1.° de secundaria</a><a class="boton boton-secundario" href="${e('para-padres/')}">Información para padres</a></div>
@@ -378,7 +381,7 @@ for (const t of TEMAS_LISTOS) {
   const msg = 'Hola, Prof. Marcos. Quiero el Material completo de la Unidad 1 de 1.° de secundaria. Le envío mi comprobante de pago.';
   const cuerpo = `
 <section class="seccion"><div class="contenedor texto">
-  <h1>Material completo</h1>
+  <h1 class="titulo-juego">Material completo</h1>
   <p class="intro">Reto 10 s, Aprende y Practica son gratis en todos los temas. El Material completo es para quien quiere ir más lejos o preparar una evaluación.</p>
   <h2>¿Qué trae cada tema?</h2>
   <ul>

@@ -5,6 +5,9 @@
 @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fuentes/nunito-700.woff2') format('woff2'); }
 @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 800; font-display: swap; src: url('../fuentes/nunito-800.woff2') format('woff2'); }
 @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 900; font-display: swap; src: url('../fuentes/nunito-900.woff2') format('woff2'); }
+@font-face { font-family: 'Fredoka'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fuentes/fredoka-700.woff2') format('woff2'); }
+@font-face { font-family: 'Luckiest Guy'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fuentes/luckiest-guy.woff2') format('woff2'); }
+@font-face { font-family: 'Lilita One'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fuentes/lilita-one.woff2') format('woff2'); }
 
 :root {
   --amarillo: #FFD400;
@@ -336,3 +339,22 @@ a.tema-enlace:hover { transform: translateY(-3px); }
 .parentesis-fila { display: grid; grid-template-columns: 1fr auto; gap: 10px 12px; align-items: center; max-width: 520px; margin: 8px 0; }
 .parentesis-campo { font-weight: 800; }
 .opciones-pasos .boton-opcion.mal { text-decoration: none; }
+
+/* Nombre PlayMath con letras de juego */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.logo-texto { display: inline-flex; align-items: baseline; gap: .04em; line-height: 1; white-space: nowrap; }
+.m-play { font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 700; color: var(--azul); letter-spacing: .01em; -webkit-text-stroke: .1em var(--blanco); paint-order: stroke fill; text-shadow: 0 .06em 0 rgba(27, 42, 107, .25); }
+.m-math { font-family: 'Luckiest Guy', 'Nunito', sans-serif; font-weight: 400; letter-spacing: .02em; }
+.m-math i { font-style: normal; display: inline-block; -webkit-text-stroke: .09em var(--azul); paint-order: stroke fill; text-shadow: 0 .07em 0 var(--azul); }
+.m-math i:nth-child(1) { color: var(--magenta); transform: rotate(-6deg); }
+.m-math i:nth-child(2) { color: var(--amarillo); transform: translateY(-.05em) rotate(4deg); }
+.m-math i:nth-child(3) { color: var(--celeste); transform: rotate(-3deg); }
+.m-math i:nth-child(4) { color: var(--magenta); transform: translateY(-.04em) rotate(5deg); }
+.marca .logo-texto { font-size: 1.6rem; }
+.h1-marca .logo-texto { font-size: 1em; }
+.portada h1.h1-marca { margin-bottom: .2em; }
+
+/* Títulos de las partes del tema con letra de juego */
+.parte > h2, .secciones-tema a, .paso h3, .titulo-juego { font-family: 'Lilita One', 'Nunito', sans-serif; font-weight: 400; letter-spacing: .02em; }
+.parte > h2 { font-size: clamp(1.7rem, 4.4vw, 2.3rem); }
+.secciones-tema a { font-size: 1.1rem; }
