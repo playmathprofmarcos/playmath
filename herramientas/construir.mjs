@@ -510,7 +510,7 @@ ${M.ESENCIAL ? `  <section id="esencial" class="parte">
   <ul class="trayectoria">
 ${trayectoria}
   </ul>
-  <p>También he formado a otros docentes en la enseñanza del sistema numérico y he elaborado material de apoyo impreso y audiovisual para la educación de adultos a distancia. Esa experiencia es la base de esta biblioteca.</p>
+  <p>También he compartido estrategias para enseñar las operaciones básicas con otros docentes y he elaborado material impreso y audiovisual para la educación de adultos a distancia. Esa experiencia es la base de esta biblioteca.</p>
   <p>Como coautor pude aportar ideas lúdicas para un aprendizaje significativo, saliendo de lo tradicional y llevando la matemática a contextos reales.</p>
   <p>En PlayMath encontrarás explicaciones claras, retos y práctica para que aprender matemática deje de dar miedo.</p>
   </div>
