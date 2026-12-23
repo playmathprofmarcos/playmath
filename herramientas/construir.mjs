@@ -490,7 +490,7 @@ ${M.ESENCIAL ? `  <section id="esencial" class="parte">
   const ruta = 'quien-soy/';
   const cuerpo = `
 <section class="seccion"><div class="contenedor texto">
-  <img src="${recurso(ruta, 'assets/img/logo-playmath-240.png')}" alt="Logo de PlayMath del Prof. Marcos Vergara" width="160" height="160" style="width:160px;margin-bottom:12px">
+  <img class="foto-autor" src="${recurso(ruta, 'assets/img/prof-marcos-vergara.jpg')}" alt="Prof. Marcos Vergara" width="720" height="840">
   <h1>Quién soy</h1>
   <p class="intro">Hola, soy el Prof. Marcos Vergara.</p>
   <p>Soy Profesor Especialista en Pedagogía Matemática, con más de 20 años enseñando matemática en primaria y secundaria, en Venezuela y en Perú.</p>

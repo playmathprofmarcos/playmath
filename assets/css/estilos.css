@@ -214,6 +214,10 @@ a.tarjeta:hover { transform: translateY(-3px); border-color: var(--amarillo); }
 .pie .redes a { color: var(--amarillo); }
 .pie .legal { font-size: .85rem; color: #C9D0EE; margin: 0; }
 
+/* Foto del profesor en «Quién soy» */
+.foto-autor { float: right; width: 280px; height: auto; margin: 6px 0 20px 32px; background: #FFFFFF; border: 5px solid var(--celeste); border-radius: 24px; }
+@media (max-width: 720px) { .foto-autor { float: none; display: block; width: 220px; margin: 0 auto 20px; } }
+
 @media print {
   .cabecera, .pie, .menu-movil, .botones, .saltar { display: none !important; }
   body { background: #fff; }
