@@ -221,32 +221,25 @@ a.tarjeta:hover { transform: translateY(-3px); border-color: var(--amarillo); }
 .quien-mas { max-width: calc(33rem + 328px); margin: 0 auto; }
 .quien-mas h2 { margin-top: 1.4em; }
 .quien-parrafo { max-width: 33rem; }
-.razones { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.razones li { margin: 0; }
-.razones h3 { margin: 12px 0 .3em; }
-.razones p { margin: 0; line-height: 1.5; }
-.cita { margin: 36px 0; padding: 6px 0 6px 22px; border-left: 6px solid var(--magenta); }
+.cita { margin: 28px 0 36px; padding: 6px 0 6px 22px; border-left: 6px solid var(--magenta); }
 .cita blockquote { margin: 0; font-size: 1.3rem; font-weight: 800; line-height: 1.4; }
 .cita figcaption { margin-top: 6px; font-size: .85rem; color: var(--texto-suave); }
-.quien-cierre { margin: 44px 0 0; text-align: center; }
-.quien-cierre p { margin: 0; font-size: 1.1rem; }
-.quien-cierre .lema { margin: 10px 0 14px; font-size: clamp(1.7rem, 5.5vw, 2.4rem); font-weight: 900; font-style: italic; line-height: 1.25; color: var(--magenta-texto); text-wrap: balance; }
+.quien-lema { margin: 32px 0 0; text-align: center; }
+.quien-lema p { margin: 0; font-size: 1.1rem; }
+.quien-lema .lema { margin: 10px 0 0; font-size: clamp(1.7rem, 5.5vw, 2.4rem); font-weight: 900; font-style: italic; line-height: 1.25; color: var(--magenta-texto); text-wrap: balance; }
 .foto-autor { grid-column: 2; grid-row: 1 / span 2; margin: 6px 0 0; }
 .foto-autor img { width: 100%; background: #FFFFFF; border: 5px solid var(--celeste); border-radius: 24px; }
 .foto-autor figcaption { margin-top: 10px; font-size: .72rem; font-weight: 700; line-height: 1.4; text-align: center; color: var(--texto-suave); }
 .trayectoria { list-style: none; margin: 0 0 1.4em; padding: 0; display: grid; gap: 12px; }
 .trayectoria li { display: flex; align-items: center; gap: 14px; font-weight: 700; line-height: 1.35; }
-.trayectoria svg, .razones svg { flex: 0 0 44px; width: 44px; height: 44px; padding: 9px; border-radius: 14px; color: var(--azul); background: var(--amarillo); }
-.trayectoria li:nth-child(even) svg, .razones li:nth-child(even) svg { background: var(--celeste); }
+.trayectoria svg { flex: 0 0 44px; width: 44px; height: 44px; padding: 9px; border-radius: 14px; color: var(--azul); background: var(--amarillo); }
+.trayectoria li:nth-child(even) svg { background: var(--celeste); }
 .botones-grandes { justify-content: center; gap: 14px; margin-top: 28px; }
 .botones-grandes .boton { padding: 16px 32px; font-size: 1.15rem; }
-@media (max-width: 900px) { .razones { grid-template-columns: repeat(2, 1fr); } .quien-soy { grid-template-columns: minmax(0, 1fr) 220px; gap: 0 32px; } }
+@media (max-width: 900px) { .quien-soy { grid-template-columns: minmax(0, 1fr) 220px; gap: 0 32px; } }
 @media (max-width: 720px) {
   .quien-soy { display: block; }
   .quien-saludo { text-align: center; }
-  .razones { grid-template-columns: 1fr; gap: 12px; }
-  .razones li { display: flex; align-items: flex-start; gap: 14px; }
-  .razones h3 { margin-top: 0; }
   .foto-autor { margin: 0 0 24px; }
   .foto-autor img { width: min(180px, 50vw); margin: 0 auto; }
   .foto-autor figcaption { font-size: .8rem; }
