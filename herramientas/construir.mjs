@@ -228,7 +228,7 @@ ${grados}
 <section class="seccion"><div class="contenedor">
   <div class="tarjeta franja-celeste">
     <h2>Hola, soy el Prof. Marcos Vergara</h2>
-    <p>Docente especialista en Pedagogía Matemática, con más de 20 años de experiencia enseñando en primaria y secundaria. Creo que la matemática se aprende mejor jugando, y por eso nació PlayMath.</p>
+    <p>Docente especialista en Pedagogía Matemática, con más de 25 años de experiencia enseñando en primaria y secundaria. Creo que la matemática se aprende mejor jugando, y por eso nació PlayMath.</p>
     <p style="margin:0"><a href="${e('quien-soy/')}">Conoce más sobre mí</a></p>
   </div>
 </div></section>
@@ -488,16 +488,37 @@ ${M.ESENCIAL ? `  <section id="esencial" class="parte">
 // Quién soy (texto del documento «Quien soy - PlayMath (3)»)
 {
   const ruta = 'quien-soy/';
+  const trazo = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const trayectoria = [
+    ['<path d="M2 9 12 4l10 5-10 5Z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>', 'Profesor de Matemática, título reconocido por la SUNEDU'],
+    ['<path d="M12 6C10 4.5 7 4 3 4v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2ZM12 6v14"/>', 'Coautor de libros escolares de Matemática para secundaria'],
+    ['<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.400M18 14.5c2.200.8 3.5 2.700 3.5 5.5"/>', 'Coordinador pedagógico y tutor de secundaria'],
+    ['<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" stroke-width="2.8"/>', 'Creador de material lúdico y estrategias para el aula'],
+  ].map(([icono, texto]) => `    <li>${trazo(icono)}<span>${texto}</span></li>`).join('\n');
   const cuerpo = `
-<section class="seccion"><div class="contenedor texto">
-  <img class="foto-autor" src="${recurso(ruta, 'assets/img/prof-marcos-vergara.jpg')}" alt="Prof. Marcos Vergara" width="720" height="840">
+<section class="seccion"><div class="contenedor"><div class="quien-soy">
+  <figure class="foto-autor">
+    <img src="${recurso(ruta, 'assets/img/prof-marcos-vergara.jpg')}" alt="Prof. Marcos Vergara, de traje azul y corbata" width="720" height="840">
+    <figcaption><span class="nw">Prof. Marcos Vergara ·</span> <span class="nw">Fundador de PlayMath</span></figcaption>
+  </figure>
+  <div class="quien-texto">
   <h1>Quién soy</h1>
   <p class="intro">Hola, soy el Prof. Marcos Vergara.</p>
-  <p>Soy Profesor Especialista en Pedagogía Matemática, con más de 20 años enseñando matemática en primaria y secundaria, en Venezuela y en Perú.</p>
-  <p>Hay una idea que guía todo lo que hago: el juego como herramienta para aprender matemática. He enseñado matemática en primaria y secundaria, he sido coordinador pedagógico de secundaria y tutor de estudiantes de quinto de secundaria, con quienes usamos el juego como herramienta didáctica para aprender matemática. También he formado a otros docentes en la enseñanza del sistema numérico, he elaborado material de apoyo impreso y audiovisual para la educación de adultos a distancia, y he creado fichas lúdicas y actividades de juego motrices que usan la matemática como herramienta de aprendizaje. Esa experiencia es la base de esta biblioteca.</p>
-  <p>En mi experiencia como coautor de un libro escolar de Matemática para secundaria pude aportar ideas lúdicas para un aprendizaje significativo, saliendo de lo tradicional y llevando la matemática a contextos reales.</p>
+  <p>Soy Profesor Especialista en Pedagogía Matemática, con más de 25 años enseñando matemática en primaria y secundaria, en Venezuela y en Perú.</p>
+  <p>Hay una idea que guía todo lo que hago: el juego como herramienta para aprender matemática.</p>
+  <h2>Mi trayectoria</h2>
+  <ul class="trayectoria">
+${trayectoria}
+  </ul>
+  <p>También he formado a otros docentes en la enseñanza del sistema numérico y he elaborado material de apoyo impreso y audiovisual para la educación de adultos a distancia. Esa experiencia es la base de esta biblioteca.</p>
+  <p>Como coautor pude aportar ideas lúdicas para un aprendizaje significativo, saliendo de lo tradicional y llevando la matemática a contextos reales.</p>
   <p>En PlayMath encontrarás explicaciones claras, retos y práctica para que aprender matemática deje de dar miedo.</p>
-</div></section>`;
+  </div>
+</div>
+<div class="botones botones-grandes">
+  <a class="boton boton-principal" href="${enlace(ruta, '1ro/')}">Explorar la biblioteca</a>
+  <a class="boton boton-whatsapp" href="${wa('Hola, Prof. Marcos. Tengo una consulta sobre PlayMath.')}" rel="noopener" target="_blank">Escribir por WhatsApp</a>
+</div></div></section>`;
   paginas.push({ ruta, html: pagina({ ruta, titulo: 'Quién soy', descripcion: 'Conoce al Prof. Marcos Vergara, especialista en Pedagogía Matemática y creador de PlayMath.', cuerpo, migas: [{ ruta: '', texto: 'Inicio' }, { ruta, texto: 'Quién soy' }] }) });
 }
 
