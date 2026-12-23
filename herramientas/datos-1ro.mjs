@@ -121,3 +121,12 @@ export const GRADOS = [
   { slug: '5to', nombre: '5.° de secundaria', corto: '5.°' },
   { slug: 'pre', nombre: 'Pre', corto: 'Pre' },
 ];
+
+// Otras palabras con las que se puede buscar un tema, además de su título y su nombre formal.
+export const PALABRAS = {
+  '¿Qué se resuelve primero?': ['paréntesis', 'corchetes', 'llaves', 'signos de agrupación', 'orden', 'jerarquía', 'sumas', 'restas', 'multiplicación', 'división'],
+  'Pistas para saber si se divide': ['criterios', 'múltiplos', 'divisores'],
+  'Los ladrillos de los números': ['compuestos', 'descomposición', 'factores', 'criba'],
+  'Repartir y coincidir': ['máximo común divisor', 'mínimo común múltiplo'],
+  'Contar en otras bases': ['binario', 'valor posicional', 'cambio de base'],
+};

@@ -132,7 +132,7 @@
       r.opciones.forEach(function (op, i) {
         var b = el('button', 'boton-opcion');
         b.type = 'button';
-        b.textContent = op;
+        b.innerHTML = op;
         b.addEventListener('click', function () {
           if (respondido) return;
           respondido = true;
@@ -178,6 +178,71 @@
   // ---------- Practica ----------
   var cajaPractica = document.getElementById('practica-juego');
   if (cajaPractica) {
+    // Niveles con código: vienen cifrados y se abren en el propio dispositivo con el código de la unidad.
+    var CLAVE_CODIGOS = 'playmath.codigos.v1';
+    var bloqueado = function (nivel) { return !datos.practica[nivel]; };
+    var leerCodigos = function () {
+      try { return JSON.parse(window.localStorage.getItem(CLAVE_CODIGOS) || '{}') || {}; } catch (e) { return {}; }
+    };
+    var bytes = function (b64) { return Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); }); };
+    var abrirNiveles = function (codigo) {
+      var c = datos.conCodigo.cifrado;
+      var limpio = codigo.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      return window.crypto.subtle.importKey('raw', new TextEncoder().encode(limpio), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+        return window.crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(c.sal), iterations: c.iteraciones }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      }).then(function (clave) {
+        return window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(c.iv) }, clave, bytes(c.datos));
+      }).then(function (claro) {
+        var niveles = JSON.parse(new TextDecoder().decode(claro));
+        Object.keys(niveles).forEach(function (k) { datos.practica[k] = niveles[k]; });
+        try {
+          var g = leerCodigos();
+          g[datos.conCodigo.unidad] = limpio;
+          window.localStorage.setItem(CLAVE_CODIGOS, JSON.stringify(g));
+        } catch (e) { /* sin almacenamiento: el código vale solo para esta visita */ }
+      });
+    };
+    var pedirCodigo = function (nivel) {
+      cajaPractica.innerHTML = '';
+      var caja = el('form', 'pregunta-caja codigo-caja');
+      caja.noValidate = true;
+      var titulo = el('h3', '', 'Abre los niveles Plata y Oro');
+      caja.appendChild(titulo);
+      caja.appendChild(el('p', '', 'Escribe el código que recibiste al hacer el pago de colaboración. Quedará guardado solo en este dispositivo.'));
+      var fila = el('div', 'fila-respuesta');
+      var etiqueta = el('label', '', 'Tu código');
+      etiqueta.setAttribute('for', 'codigo-unidad');
+      var campo = el('input');
+      campo.id = 'codigo-unidad'; campo.type = 'text'; campo.autocomplete = 'off'; campo.spellcheck = false;
+      campo.setAttribute('autocapitalize', 'characters');
+      var abrir = boton('Abrir'); abrir.type = 'submit';
+      fila.appendChild(etiqueta); fila.appendChild(campo); fila.appendChild(abrir);
+      caja.appendChild(fila);
+      var retro = el('div', 'retro'); retro.setAttribute('aria-live', 'polite');
+      caja.appendChild(retro);
+      var acc = el('div', 'botones');
+      var info = el('a', 'boton boton-secundario', 'Cómo obtener el código'); info.href = datos.conCodigo.info;
+      var volver = boton('Ver los niveles', 'boton-secundario');
+      volver.addEventListener('click', function () { mostrarNiveles(); });
+      acc.appendChild(info); acc.appendChild(volver);
+      caja.appendChild(acc);
+      caja.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (!campo.value.trim()) { retro.className = 'retro retro-pista'; retro.textContent = 'Escribe tu código para continuar.'; campo.focus(); return; }
+        if (!window.crypto || !window.crypto.subtle) { retro.className = 'retro retro-mal'; retro.textContent = 'Este navegador es muy antiguo y no puede abrir los niveles. Prueba con otro navegador o actualízalo.'; return; }
+        abrir.disabled = true;
+        retro.className = 'retro retro-pista'; retro.textContent = 'Comprobando el código…';
+        abrirNiveles(campo.value).then(function () { jugar(nivel); }, function () {
+          abrir.disabled = false;
+          retro.className = 'retro retro-mal';
+          retro.textContent = 'Ese código no es correcto. Revisa que esté completo y vuelve a intentarlo.';
+          campo.select(); campo.focus();
+        });
+      });
+      cajaPractica.appendChild(caja);
+      campo.focus();
+    };
+
     var mostrarNiveles = function (mensaje) {
       var e = estadoTema();
       cajaPractica.innerHTML = '';
@@ -189,6 +254,15 @@
         tarjeta.appendChild(el('div', 'nivel-medalla', datos.medallas[nivel]));
         tarjeta.appendChild(el('h3', '', NIVELES[nivel]));
         tarjeta.appendChild(el('p', '', datos.descripcionNiveles[nivel]));
+        if (bloqueado(nivel)) {
+          tarjeta.classList.add('nivel-bloqueado');
+          tarjeta.appendChild(el('p', 'nivel-estado', 'Se abre con código'));
+          var c = boton('Tengo un código', 'boton-secundario');
+          c.addEventListener('click', function () { pedirCodigo(nivel); });
+          tarjeta.appendChild(c);
+          grid.appendChild(tarjeta);
+          return;
+        }
         tarjeta.appendChild(el('p', 'nivel-estado', ganada ? 'Medalla ganada' : 'Medalla por ganar'));
         var b = boton(ganada ? 'Practicar otra vez' : 'Empezar', ganada ? 'boton-secundario' : 'boton-principal');
         b.addEventListener('click', function () { jugar(nivel); });
@@ -216,6 +290,7 @@
         var enun = el('p', 'pregunta-enunciado', q.enunciado);
         enun.id = 'enunciado-actual';
         tarjeta.appendChild(enun);
+        if (q.figura) tarjeta.appendChild(el('div', 'figura figura-pregunta', q.figura));
         var retro = el('div', 'retro');
         retro.setAttribute('aria-live', 'polite');
         var acciones = el('div', 'botones');
@@ -227,7 +302,7 @@
           acciones.appendChild(sig);
           sig.focus();
         };
-        var corregir = function (ok, marcar) {
+        var corregir = function (ok, marcar, respuesta) {
           if (ok) {
             retro.className = 'retro retro-bien';
             retro.innerHTML = '<strong>' + (intento === 1 ? '¡Correcto!' : '¡Bien! Lo lograste con la pista.') + '</strong> ' + q.solucion;
@@ -236,7 +311,8 @@
           } else if (intento === 1) {
             intento = 2;
             retro.className = 'retro retro-pista';
-            retro.innerHTML = '<strong>Casi.</strong> Pista: ' + q.pista + ' Inténtalo otra vez.';
+            var fallo = q.fallos && q.fallos[respuesta];
+            retro.innerHTML = '<strong>Casi.</strong> ' + (fallo ? fallo + ' ' : '') + 'Pista: ' + q.pista + ' Inténtalo otra vez.';
             if (marcar) marcar(false);
           } else {
             retro.className = 'retro retro-mal';
@@ -255,7 +331,7 @@
           items.forEach(function (op) {
             var b = el('button', 'boton-opcion');
             b.type = 'button';
-            b.textContent = op.texto;
+            b.innerHTML = op.texto;
             b.dataset.ok = op.ok ? '1' : '0';
             b.addEventListener('click', function () {
               corregir(op.ok, function (ok, fin) {
@@ -263,7 +339,7 @@
                   lista.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.ok === '1') x.classList.add('bien'); });
                 }
                 if (!ok) { b.classList.add('mal'); b.disabled = true; }
-              });
+              }, op.k);
             });
             lista.appendChild(b);
           });
@@ -297,7 +373,7 @@
             corregir(parseInt(v, 10) === q.valor, function (ok, fin) {
               if (ok || fin) { campo.disabled = true; comprobar.disabled = true; }
               else { campo.select(); campo.focus(); }
-            });
+            }, parseInt(v, 10));
           };
           comprobar.addEventListener('click', revisar);
           campo.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); if (!comprobar.disabled) revisar(); } });
@@ -305,7 +381,7 @@
         };
 
         if (q.tipo === 'opcion') {
-          botones(barajar(q.opciones.map(function (o, k) { return { texto: o, ok: k === 0 }; })));
+          botones(barajar(q.opciones.map(function (o, k) { return { texto: o, ok: k === 0, k: k }; })));
         } else if (q.tipo === 'vf') {
           botones([{ texto: 'Verdadero', ok: q.verdadero === true }, { texto: 'Falso', ok: q.verdadero === false }], 'opciones-dos');
         } else if (q.tipo === 'error') {
@@ -313,11 +389,11 @@
         } else if (q.tipo === 'completar') {
           var partes = q.plantilla.split('{?}');
           var linea = el('p', 'completar-linea');
-          var campoC = campoNumero(null, 'Número que falta', false);
-          campoC.className = 'hueco';
-          linea.appendChild(document.createTextNode(partes[0]));
+          var campoC = campoNumero(null, q.exponente ? 'Exponente que falta' : 'Número que falta', false);
+          campoC.className = 'hueco' + (q.exponente ? ' hueco-exponente' : '');
+          linea.appendChild(el('span', '', partes[0]));
           linea.appendChild(campoC);
-          linea.appendChild(document.createTextNode(partes[1] || ''));
+          if (partes[1]) linea.appendChild(el('span', '', partes[1]));
           tarjeta.appendChild(linea);
           var filaC = el('div', 'botones');
           var comprobarC = boton('Comprobar');
@@ -331,7 +407,7 @@
           q.pares.forEach(function (p, k) {
             var fila = el('div', 'aparear-fila');
             var exprA = el('span', 'expr', '');
-            exprA.textContent = p[0];
+            exprA.innerHTML = p[0];
             exprA.id = 'aparear-' + k;
             var sel = el('select');
             sel.setAttribute('aria-labelledby', 'aparear-' + k);
@@ -383,14 +459,14 @@
               if (elegidos.indexOf(k) >= 0) return;
               var b = el('button', 'boton-opcion');
               b.type = 'button';
-              b.textContent = q.pasos[k];
+              b.innerHTML = q.pasos[k];
               b.addEventListener('click', function () { elegidos.push(k); pintar(); var sigB = pool.querySelector('button'); if (sigB) sigB.focus(); else comprobarO.focus(); });
               pool.appendChild(b);
             });
             if (!pool.children.length) pool.appendChild(el('p', 'ordenar-vacio', 'Ya ordenaste todos los pasos.'));
             orden.innerHTML = '';
             if (!elegidos.length) orden.appendChild(el('li', 'ordenar-vacio', 'Aún no eliges ningún paso.'));
-            elegidos.forEach(function (k) { var li = el('li'); li.textContent = q.pasos[k]; orden.appendChild(li); });
+            elegidos.forEach(function (k) { var li = el('li'); li.innerHTML = q.pasos[k]; orden.appendChild(li); });
           };
           reiniciar.addEventListener('click', function () { elegidos = []; pintar(); });
           comprobarO.addEventListener('click', function () {
@@ -492,8 +568,9 @@
         acc.appendChild(otra);
         var k = ORDEN.indexOf(nivel);
         if (gano && k < 2) {
-          var sig = boton('Ir al nivel ' + NIVELES[ORDEN[k + 1]]);
-          sig.addEventListener('click', function () { jugar(ORDEN[k + 1]); });
+          var prox = ORDEN[k + 1];
+          var sig = boton((bloqueado(prox) ? 'Abrir el nivel ' : 'Ir al nivel ') + NIVELES[prox]);
+          sig.addEventListener('click', function () { if (bloqueado(prox)) pedirCodigo(prox); else jugar(prox); });
           acc.insertBefore(sig, otra);
         }
         var volver = boton('Ver los niveles', 'boton-secundario');
@@ -507,5 +584,10 @@
       mostrar();
     };
     mostrarNiveles();
+    // Si ya se escribió el código en este dispositivo, los niveles se abren solos.
+    var guardado = datos.conCodigo && leerCodigos()[datos.conCodigo.unidad];
+    if (guardado && window.crypto && window.crypto.subtle) {
+      abrirNiveles(guardado).then(function () { if (cajaPractica.querySelector('.niveles')) mostrarNiveles(); }, function () { /* el código cambió: se vuelve a pedir */ });
+    }
   }
 })();

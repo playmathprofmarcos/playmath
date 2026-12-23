@@ -5,8 +5,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
-import { ZONAS, GRADOS } from './datos-1ro.mjs';
+import { ZONAS, GRADOS, PALABRAS } from './datos-1ro.mjs';
 import * as T1 from './temas/que-se-resuelve-primero.mjs';
+import * as T2 from './temas/multiplicar-a-lo-grande.mjs';
+import { mat, nwEcuaciones, prepararPregunta, prepararNiveles } from './formato.mjs';
 
 // Nombre PlayMath con letras de juego: «Play» redondeada y «MATH» de colores. El texto real va oculto para lectores de pantalla.
 const NOMBRE_MARCA = '<span class="sr-only">PlayMath</span><span class="logo-texto" aria-hidden="true"><span class="m-play">Play</span><span class="m-math"><i>M</i><i>A</i><i>T</i><i>H</i></span></span>';
@@ -16,12 +18,16 @@ const RAIZ_VER = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ver = (rel) => '?v=' + crypto.createHash('sha1').update(fs.readFileSync(path.join(RAIZ_VER, rel))).digest('hex').slice(0, 8);
 
 // Temas ya publicados (con contenido completo y verificado).
-const TEMAS_LISTOS = [{ zona: 'aritmetica', modulo: T1, n: 1, siguiente: 'Multiplicar a lo grande' }];
+const TEMAS_LISTOS = [
+  { zona: 'aritmetica', modulo: T1, n: 1, siguiente: 'Multiplicar a lo grande' },
+  { zona: 'aritmetica', modulo: T2, n: 2, siguiente: 'Pistas para saber si se divide' },
+];
 for (const t of TEMAS_LISTOS) {
   const z = ZONAS.find((x) => x.slug === t.zona);
   const tema = z.unidades.flatMap((u) => u.temas).find((x) => x.titulo === t.modulo.TEMA.titulo);
   if (!tema) throw new Error('Tema no encontrado en la lista: ' + t.modulo.TEMA.titulo);
   tema.ruta = `1ro/${z.slug}/${t.modulo.TEMA.slug}/`;
+  tema.palabras = t.modulo.TEMA.palabras || [];
 }
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -141,6 +147,7 @@ const ICONOS = {
   reto: `<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="29" r="19" fill="#FFD400" stroke="#1B2A6B" stroke-width="3"/><rect x="21" y="4" width="10" height="6" rx="2" fill="#1B2A6B"/><path d="M26 29 L26 17" stroke="#1B2A6B" stroke-width="3.5" stroke-linecap="round"/><path d="M26 29 L34 33" stroke="#B0136F" stroke-width="3.5" stroke-linecap="round"/><circle cx="26" cy="29" r="2.5" fill="#1B2A6B"/></svg>`,
   aprende: `<svg viewBox="0 0 52 52" aria-hidden="true"><path d="M5 12 C14 9 21 10 26 15 C31 10 38 9 47 12 V42 C38 39 31 40 26 45 C21 40 14 39 5 42 Z" fill="#7CC4FF" stroke="#1B2A6B" stroke-width="3" stroke-linejoin="round"/><path d="M26 15 V45" stroke="#1B2A6B" stroke-width="3"/><path d="M11 20 H20 M11 26 H20 M32 20 H41 M32 26 H41" stroke="#1B2A6B" stroke-width="2.5" stroke-linecap="round"/></svg>`,
   practica: `<svg viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="6" width="32" height="40" rx="5" fill="#FFFFFF" stroke="#1B2A6B" stroke-width="3"/><path d="M12 17 l4 4 l7 -8 M12 31 l4 4 l7 -8" stroke="#B0136F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 14 L48 18 L32 40 L26 42 L28 36 Z" fill="#FFD400" stroke="#1B2A6B" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+  esencial: `<svg viewBox="0 0 52 52" aria-hidden="true"><rect x="9" y="5" width="34" height="42" rx="5" fill="#FFF6C2" stroke="#1B2A6B" stroke-width="3"/><path d="M26 12 l3 6.2 6.8 .9 -5 4.7 1.3 6.7 -6.1 -3.3 -6.1 3.3 1.3 -6.7 -5 -4.7 6.8 -.9 Z" fill="#E0249A"/><path d="M16 37 H36 M16 42 H30" stroke="#1B2A6B" stroke-width="2.5" stroke-linecap="round"/></svg>`,
   candado: `<svg viewBox="0 0 52 52" aria-hidden="true"><path d="M16 23 V16 a10 10 0 0 1 20 0 V23" fill="none" stroke="#1B2A6B" stroke-width="4"/><rect x="9" y="23" width="34" height="24" rx="6" fill="#E0249A" stroke="#1B2A6B" stroke-width="3"/><circle cx="26" cy="33" r="3.5" fill="#FFFFFF"/><path d="M26 35 V40" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg>`,
 };
 
@@ -189,6 +196,15 @@ const paginas = [];
   </div>
 </section>
 <section class="seccion"><div class="contenedor">
+  <h2 id="titulo-buscador">Busca un tema</h2>
+  <div class="buscador" id="buscador" hidden>
+    <input type="search" id="buscar" autocomplete="off" aria-labelledby="titulo-buscador" aria-describedby="ayuda-buscar" aria-controls="resultados-buscar">
+    <p id="ayuda-buscar">Por ejemplo: raíz cuadrada, potencias o paréntesis. No importa si se te va una tilde o una letra.</p>
+    <div id="resultados-buscar" aria-live="polite"></div>
+  </div>
+  <noscript><p>Para usar el buscador, activa JavaScript en tu navegador.</p></noscript>
+</div></section>
+<section class="seccion"><div class="contenedor">
   <h2>Elige tu grado</h2>
   <div class="rejilla rejilla-grados">
 ${grados}
@@ -196,7 +212,7 @@ ${grados}
 </div></section>
 <section class="seccion"><div class="contenedor">
   <h2>¿Cómo se aprende en PlayMath?</h2>
-  <p class="intro">Cada tema tiene cuatro partes. Las tres primeras son gratis.</p>
+  <p class="intro">Cada tema tiene cuatro partes. El Reto, Aprende y el nivel Bronce de Practica son siempre gratis.</p>
   <div class="rejilla">
     <div class="tarjeta paso">${ICONOS.reto}<div><h3>Reto 10 s</h3><p>Una pregunta rápida para despertar tu curiosidad.</p></div></div>
     <div class="tarjeta paso">${ICONOS.aprende}<div><h3>Aprende</h3><p>La explicación completa, con ejemplos resueltos paso a paso.</p></div></div>
@@ -215,7 +231,9 @@ ${grados}
     <p>Docente especialista en Pedagogía Matemática, con más de 20 años de experiencia enseñando en primaria y secundaria. Creo que la matemática se aprende mejor jugando, y por eso nació PlayMath.</p>
     <p style="margin:0"><a href="${e('quien-soy/')}">Conoce más sobre mí</a></p>
   </div>
-</div></section>`;
+</div></section>
+<script type="application/json" id="datos-buscador">${JSON.stringify(ZONAS.flatMap((z) => z.unidades.flatMap((u) => u.temas.map((t) => ({ t: t.titulo, f: t.formal, z: z.nombre, u: e(t.ruta || `1ro/${z.slug}/`), d: !!t.ruta, p: [...(t.palabras || []), ...(PALABRAS[t.titulo] || [])] }))))).replace(/</g, '\\u003c')}</script>
+<script src="${recurso(ruta, 'assets/js/buscador.js')}${ver('assets/js/buscador.js')}" defer></script>`;
   paginas.push({ ruta, html: pagina({ ruta, titulo: 'Inicio', descripcion: 'PlayMath, biblioteca virtual de matemática del Prof. Marcos Vergara: retos, explicaciones y práctica gratis para secundaria. Sin cuentas ni registro.', cuerpo }) });
 }
 
@@ -275,7 +293,7 @@ for (const z of ZONAS) {
     }).join('\n');
     const introZona = `<p class="intro">${esc(z.lema)}</p>`;
     const nota = z.slug === 'aritmetica'
-      ? '<div class="aviso aviso-amarillo"><p>¡Ya puedes estudiar el primer tema de la <strong>Unidad 1</strong>! Los otros cinco están en preparación y las Unidades 2 a 4 llegan después.</p></div>'
+      ? '<div class="aviso aviso-amarillo"><p>¡Ya puedes estudiar los dos primeros temas de la <strong>Unidad 1</strong>! Los otros cuatro están en preparación y las Unidades 2 a 4 llegan después.</p></div>'
       : '<div class="aviso"><p>Esta zona se abrirá en una próxima etapa. Ya puedes ver los temas que tendrá.</p></div>';
     cuerpo = `
 <section class="seccion"><div class="contenedor">
@@ -302,12 +320,18 @@ for (const t of TEMAS_LISTOS) {
   const e = (h) => enlace(ruta, h);
   const datosJs = {
     tema: { id: M.TEMA.id, titulo: M.TEMA.titulo, url: ruta },
-    retos: M.RETOS.map((r) => ({ pregunta: r.pregunta, opciones: r.opciones, correcta: r.correcta, explicacion: nwEcuaciones(r.explicacion) })),
-    practica: Object.fromEntries(Object.entries(M.PRACTICA).map(([k, v]) => [k, v.map(({ expr, otras, ...q }) => ({ ...q, pista: nwEcuaciones(q.pista), solucion: nwEcuaciones(q.solucion) }))])),
+    retos: M.RETOS.map((r) => ({ pregunta: mat(r.pregunta), opciones: r.opciones.map(mat), correcta: r.correcta, explicacion: prepararPregunta({ solucion: r.explicacion }).solucion })),
+    practica: prepararNiveles(M.PRACTICA, M.FIGURAS),
     medallas: { bronce: medalla('bronce'), plata: medalla('plata'), oro: medalla('oro') },
-    descripcionNiveles: DESC_NIVELES,
+    descripcionNiveles: M.DESC_NIVELES || DESC_NIVELES,
     celebracion: { bronce: recurso(ruta, 'assets/img/leon-medalla-bronce.png'), plata: recurso(ruta, 'assets/img/leon-medalla-plata.png'), oro: recurso(ruta, 'assets/img/leon-medalla-oro.png'), reto: recurso(ruta, 'assets/img/leon-reto-logrado.png') },
   };
+  if (M.CON_CODIGO) {
+    // Los niveles con código van cifrados; sin el código no se pueden leer.
+    const archivo = path.join(RAIZ, 'herramientas/temas', `${M.TEMA.slug}.cifrado.json`);
+    datosJs.conCodigo = { niveles: M.CON_CODIGO.niveles, unidad: M.CON_CODIGO.unidad, info: e('material-completo/'), cifrado: JSON.parse(fs.readFileSync(archivo, 'utf8')) };
+  }
+  const siguiente = ZONAS.flatMap((x) => x.unidades.flatMap((u) => u.temas)).find((x) => x.titulo === t.siguiente);
   const json = JSON.stringify(datosJs).replace(/</g, '\\u003c');
   const indice = [...M.APRENDE.matchAll(/<h3 id="([^"]+)">([^<]+)<\/h3>/g)].map((m) => `<li><a href="#${m[1]}">${m[2]}</a></li>`).join('');
   const cuerpo = `
@@ -320,7 +344,8 @@ for (const t of TEMAS_LISTOS) {
       <li><a href="#reto">${ICONOS.reto}Reto 10 s</a></li>
       <li><a href="#aprende">${ICONOS.aprende}Aprende</a></li>
       <li><a href="#practica">${ICONOS.practica}Practica</a></li>
-      <li><a href="#material">${ICONOS.candado}Material completo</a></li>
+${M.ESENCIAL ? `      <li><a href="#esencial">${ICONOS.esencial}Lo esencial</a></li>
+` : ''}      <li><a href="#material">${ICONOS.candado}Material completo</a></li>
     </ul></nav>
   </header>
 
@@ -332,7 +357,7 @@ for (const t of TEMAS_LISTOS) {
   <section id="aprende" class="parte">
     <h2>Aprende</h2>
     <nav class="indice-aprende" aria-label="En esta sección"><p>En esta sección:</p><ul>${indice}</ul></nav>
-    <div class="contenido-aprende">${M.APRENDE}</div>
+    <div class="contenido-aprende">${mat(M.APRENDE)}</div>
   </section>
 
   <section id="practica" class="parte">
@@ -341,7 +366,14 @@ for (const t of TEMAS_LISTOS) {
     <div id="practica-juego"><noscript><p>Para practicar, activa JavaScript en tu navegador.</p></noscript></div>
   </section>
 
-  <section id="material" class="parte">
+${M.ESENCIAL ? `  <section id="esencial" class="parte">
+    <h2>Lo esencial</h2>
+    <p class="intro">Todo el tema en una sola hoja, para el estudiante, la familia y el docente.</p>
+    <div class="esencial">${mat(M.ESENCIAL)}</div>
+    <p class="esencial-descarga"><a class="boton boton-principal" href="${recurso(ruta, `assets/descargas/lo-esencial-${M.TEMA.slug}.pdf`)}" download>Descargar «Lo esencial» (PDF)</a></p>
+  </section>
+
+` : ''}  <section id="material" class="parte">
     <h2>Material completo</h2>
     <div class="tarjeta material-bloqueado">
       ${ICONOS.candado}
@@ -355,7 +387,7 @@ for (const t of TEMAS_LISTOS) {
 
   <nav class="tema-navegacion" aria-label="Otros temas">
     <a class="boton boton-secundario" href="${e('1ro/' + z.slug + '/')}">Volver a ${esc(z.nombre)}</a>
-    <p>Siguiente tema: <strong>${esc(t.siguiente)}</strong> <span class="etiqueta etiqueta-preparacion">En preparación</span></p>
+    <p>Siguiente tema: ${siguiente?.ruta ? `<a href="${e(siguiente.ruta)}">${esc(t.siguiente)}</a>` : `<strong>${esc(t.siguiente)}</strong> <span class="etiqueta etiqueta-preparacion">En preparación</span>`}</p>
   </nav>
 </div>
 <script type="application/json" id="datos-tema">${json}</script>
@@ -394,7 +426,7 @@ for (const t of TEMAS_LISTOS) {
   const cuerpo = `
 <section class="seccion"><div class="contenedor texto">
   <h1 class="titulo-juego">Material completo</h1>
-  <p class="intro">Reto 10 s, Aprende y Practica son gratis en todos los temas. El Material completo es para quien quiere ir más lejos o preparar una evaluación.</p>
+  <p class="intro">Reto 10 s, Aprende y el nivel Bronce de Practica son gratis en todos los temas. En «Multiplicar a lo grande», los niveles Plata y Oro se abren con el pago de colaboración, igual que el Material completo.</p>
   <h2>¿Qué trae cada tema?</h2>
   <ul>
     <li><strong>Ficha interactiva</strong> con corrección inmediata.</li>
@@ -411,7 +443,7 @@ for (const t of TEMAS_LISTOS) {
   <ol>
     <li>Paga con Yape escaneando el código QR.</li>
     <li>Envía la captura de tu comprobante por WhatsApp al <strong>+51 906 765 248</strong>.</li>
-    <li>Recibirás un <strong>código de acceso</strong> para abrir el material de la unidad en el sitio.</li>
+    <li>Recibirás un <strong>código de acceso</strong> para abrir en el sitio los niveles y el material de la unidad.</li>
   </ol>
   <div class="cuadro-qr">Aquí irá el código QR de Yape</div>
   <p style="margin-top:18px"><a class="boton boton-whatsapp" href="${wa(msg)}" rel="noopener" target="_blank">Enviar comprobante por WhatsApp</a></p>
@@ -434,7 +466,7 @@ for (const t of TEMAS_LISTOS) {
   <ul>
     <li><strong>Reto 10 s:</strong> una pregunta rápida para despertar la curiosidad.</li>
     <li><strong>Aprende:</strong> la explicación completa y gratuita, con definición, propiedades, casos especiales, errores comunes y ejemplos resueltos.</li>
-    <li><strong>Practica:</strong> ejercicios interactivos gratuitos en tres niveles, con medallas de bronce, plata y oro.</li>
+    <li><strong>Practica:</strong> ejercicios interactivos en tres niveles, con medallas de bronce, plata y oro. Bronce es gratis en todos los temas; en algunos temas, Plata y Oro se abren con un código.</li>
     <li><strong>Material completo:</strong> fichas, solucionario, evaluaciones, videos y problemas avanzados, con código de acceso. <a href="${e('material-completo/')}">Ver detalles</a></li>
   </ul>
   <h2>¿Qué significa la etiqueta «Nivel +»?</h2>
@@ -469,14 +501,6 @@ for (const t of TEMAS_LISTOS) {
   paginas.push({ ruta, html: pagina({ ruta, titulo: 'Quién soy', descripcion: 'Conoce al Prof. Marcos Vergara, especialista en Pedagogía Matemática y creador de PlayMath.', cuerpo, migas: [{ ruta: '', texto: 'Inicio' }, { ruta, texto: 'Quién soy' }] }) });
 }
 
-// Igualdades: cada tramo («20 − 5», «= 15») se mantiene en una sola línea; solo se corta antes de «=».
-function nwEcuaciones(txt) {
-  return txt.replace(/[\d(\[{][\d +×÷−()\[\]{}]*(?:= *[\d(\[{][\d +×÷−()\[\]{}]*)+/g, (m) => {
-    const fin = m.match(/\s*$/)[0];
-    const partes = m.trimEnd().split('=').map((x) => x.trim());
-    return partes.map((x, k) => `<span class="nw">${k ? '= ' : ''}${x}</span>`).join(' ') + fin;
-  });
-}
 // Evita cortes de línea feos: «3.°» y «Nivel +» siempre juntos (solo en el texto visible).
 function pulir(html) {
   const i = html.indexOf('<body>');

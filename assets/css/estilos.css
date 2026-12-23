@@ -388,3 +388,67 @@ a.tema-enlace:hover { transform: translateY(-3px); }
 .franja-zonas .pronto { background: var(--magenta-texto); color: var(--blanco); }
 .franja-grados .inactivo { min-width: 4.4em; justify-content: center; }
 .franja-grados .pronto { right: auto; left: 50%; transform: translateX(-50%); }
+
+
+/* Exponentes y raíces */
+.expr { display: inline-block; max-width: 100%; }
+sup { font-size: .68em; line-height: 0; vertical-align: baseline; position: relative; top: -.5em; font-weight: inherit; }
+.raiz { display: inline-block; position: relative; white-space: nowrap; line-height: 1.2; margin: 0 .06em; padding-left: .62em; }
+.raiz-signo { position: absolute; left: 0; top: 0; width: .64em; height: 100%; overflow: visible; }
+.raiz-signo path { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.radicando { display: inline-block; border-top: 1.7px solid currentColor; padding: .08em .12em 0 .1em; }
+.radicando sup { top: -.4em; }
+.raiz-indice { position: absolute; left: -.02em; top: -.1em; font-size: .6em; line-height: 1; }
+.raiz:has(.raiz-indice) { margin-left: .14em; }
+.completar-linea .hueco-exponente { width: 3.2ch; font-size: .95rem; padding: 3px 4px; align-self: flex-start; margin: -10px 0 0 -4px; }
+
+/* Escalera de cuatro escalones, propiedades, tablas y figuras */
+.escalera li:nth-child(4) { margin-left: 72px; }
+@media (max-width: 480px) { .escalera li:nth-child(4) { margin-left: 36px; } }
+.e4 { background: var(--azul); color: var(--blanco); }
+.propiedad { background: var(--blanco); border-left: 6px solid var(--celeste); border-radius: 12px; padding: 12px 16px; margin: 0 0 12px; box-shadow: var(--sombra); }
+.propiedad p { margin: 0 0 6px; }
+.propiedad p:last-child { margin: 0; }
+.letras { font-weight: 800; color: var(--magenta-texto); }
+.tabla-potencias { border-collapse: separate; border-spacing: 0; background: var(--blanco); border: 2px solid var(--azul); border-radius: 14px; overflow: hidden; font-variant-numeric: tabular-nums; }
+.tabla-potencias caption { font-weight: 900; text-align: left; padding: 0 0 6px; }
+.tabla-potencias th { background: var(--amarillo); color: var(--azul); font-weight: 900; }
+.tabla-potencias th, .tabla-potencias td { padding: 4px 12px; text-align: left; }
+.tabla-potencias tbody tr:nth-child(even) { background: var(--celeste-suave); }
+.tablas { display: flex; flex-wrap: wrap; gap: 18px 24px; align-items: flex-start; margin: 0 0 16px; }
+.figuras { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); margin: 0 0 16px; }
+.figura { margin: 0; text-align: center; background: var(--blanco); border-radius: 14px; box-shadow: var(--sombra); padding: 14px; }
+.figura svg { display: block; width: 100%; max-width: 230px; height: auto; margin: 0 auto; }
+.figura figcaption { font-weight: 800; margin-top: 8px; }
+.ejemplo .figura, .figura-pregunta { box-shadow: none; border: 2px solid var(--gris); max-width: 300px; margin: 0 0 12px; }
+.descomposicion { border-collapse: collapse; font-weight: 800; font-variant-numeric: tabular-nums; }
+.descomposicion caption { white-space: nowrap; font-weight: 900; padding-bottom: 4px; }
+.descomposicion td { padding: 1px 12px; text-align: right; }
+.descomposicion td + td { border-left: 3px solid var(--magenta); text-align: left; color: var(--magenta-texto); }
+
+/* Niveles con código */
+.nivel-bloqueado .nivel-medalla { opacity: .45; }
+.nivel-bloqueado .nivel-estado::before { content: ''; display: inline-block; width: .7em; height: .6em; margin-right: .4em; border-radius: 2px; background: var(--magenta-texto); box-shadow: 0 -.3em 0 -.12em var(--magenta-texto); }
+.codigo-caja h3 { font-size: 1.35rem; }
+.codigo-caja .fila-respuesta input { width: min(100%, 17ch); text-transform: uppercase; }
+
+/* Lo esencial */
+.esencial { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); max-width: 1000px; }
+.esencial-caja { background: var(--blanco); border-radius: 14px; border-top: 6px solid var(--amarillo); box-shadow: var(--sombra); padding: 14px 16px; }
+.esencial-caja:nth-child(3n+2) { border-top-color: var(--magenta); }
+.esencial-caja:nth-child(3n) { border-top-color: var(--celeste); }
+.esencial-caja h3 { font-size: 1.1rem; color: var(--magenta-texto); margin-bottom: 6px; }
+.esencial-caja p, .esencial-caja li { margin: 0 0 4px; }
+.esencial-caja ul, .esencial-caja ol { margin: 0; padding-left: 1.2em; }
+.esencial-caja table { width: 100%; border-collapse: collapse; }
+.esencial-caja td { padding: 3px 6px 3px 0; border-bottom: 1px solid var(--gris); }
+.esencial-caja tr:last-child td { border-bottom: 0; }
+.esencial-descarga { margin-top: 16px; }
+
+/* Buscador */
+.buscador { max-width: 760px; }
+.buscador input { font-family: inherit; font-size: 1.2rem; font-weight: 700; color: var(--azul); width: 100%; padding: 14px 20px; border: 3px solid var(--azul); border-radius: 99px; background: var(--blanco); }
+.buscador input:focus { outline: 3px solid var(--magenta); outline-offset: 2px; }
+.buscador > p { color: var(--texto-suave); margin: 8px 4px 14px; }
+.tema-enlace .etiqueta { margin-top: 8px; }
+.tema-enlace.tema-pronto { border-color: var(--borde); box-shadow: none; }
