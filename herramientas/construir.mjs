@@ -497,13 +497,15 @@ ${M.ESENCIAL ? `  <section id="esencial" class="parte">
   ].map(([icono, texto]) => `    <li>${trazo(icono)}<span>${texto}</span></li>`).join('\n');
   const cuerpo = `
 <section class="seccion"><div class="contenedor"><div class="quien-soy">
+  <div class="quien-saludo">
+  <h1>Quién soy</h1>
+  <p class="intro">Hola, soy el Prof. Marcos Vergara.</p>
+  </div>
   <figure class="foto-autor">
     <img src="${recurso(ruta, 'assets/img/prof-marcos-vergara.jpg')}" alt="Prof. Marcos Vergara, de traje azul y corbata" width="720" height="840">
     <figcaption><span class="nw">Prof. Marcos Vergara ·</span> <span class="nw">Fundador de PlayMath</span></figcaption>
   </figure>
   <div class="quien-texto">
-  <h1>Quién soy</h1>
-  <p class="intro">Hola, soy el Prof. Marcos Vergara.</p>
   <p>Soy Profesor Especialista en Pedagogía Matemática, con más de 25 años enseñando matemática en primaria y secundaria, en Venezuela y en Perú.</p>
   <p>Hay una idea que guía todo lo que hago: el juego como herramienta para aprender matemática.</p>
   <h2>Mi trayectoria</h2>
