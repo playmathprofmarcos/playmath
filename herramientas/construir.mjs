@@ -485,7 +485,7 @@ ${M.ESENCIAL ? `  <section id="esencial" class="parte">
   paginas.push({ ruta, html: pagina({ ruta, titulo: 'Para padres', descripcion: 'Cómo funciona PlayMath, qué significa la etiqueta «Nivel +» y cómo cuidamos la privacidad.', cuerpo, migas: [{ ruta: '', texto: 'Inicio' }, { ruta, texto: 'Para padres' }] }) });
 }
 
-// Quién soy (texto del documento «Quien soy - PlayMath (3)»)
+// Quién soy (texto escrito por el Prof. Marcos, 23-dic-2026)
 {
   const ruta = 'quien-soy/';
   const trazo = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -495,6 +495,14 @@ ${M.ESENCIAL ? `  <section id="esencial" class="parte">
     ['<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.400M18 14.5c2.200.8 3.5 2.700 3.5 5.5"/>', 'Coordinador pedagógico y tutor de secundaria'],
     ['<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" stroke-width="2.8"/>', 'Creador de material lúdico y estrategias para el aula'],
   ].map(([icono, texto]) => `    <li>${trazo(icono)}<span>${texto}</span></li>`).join('\n');
+  const razones = [
+    ['<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.3 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/>', 'Quita el miedo', 'Jugando se aprende tranquilo. Y cuando se pierde el miedo, se empieza a pensar.'],
+    ['<rect x="3" y="14" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="11" rx="1"/><rect x="15" y="4" width="6" height="16" rx="1"/>', 'De lo concreto a lo abstracto', 'Primero se juega, luego se ve y al final se entiende.'],
+    ['<path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8Z"/>', 'El estudiante es protagonista', 'Prueba, se equivoca, corrige y descubre por sí mismo.'],
+    ['<path d="M4 11a8 8 0 0 1 14-4.5L20 9M20 4v5h-5M20 13a8 8 0 0 1-14 4.5L4 15M4 20v-5h5"/>', 'Practicar no aburre', 'Las tablas y las propiedades se fijan repitiendo con gusto.'],
+    ['<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M12 2.5V6"/>', 'Respeta el ritmo de cada uno', 'Refuerzo para quien le cuesta y desafíos para quien avanza.'],
+    ['<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2.2.8 3.5 2.7 3.5 5.5"/>', 'Forma personas', 'Se aprende a seguir reglas, trabajar en equipo y respetar al otro.'],
+  ].map(([icono, titulo, texto]) => `    <li class="tarjeta">${trazo(icono)}<div><h3>${titulo}</h3><p>${texto}</p></div></li>`).join('\n');
   const cuerpo = `
 <section class="seccion"><div class="contenedor"><div class="quien-soy">
   <div class="quien-saludo">
@@ -503,18 +511,32 @@ ${M.ESENCIAL ? `  <section id="esencial" class="parte">
   </div>
   <figure class="foto-autor">
     <img src="${recurso(ruta, 'assets/img/prof-marcos-vergara.jpg')}" alt="Prof. Marcos Vergara, de traje azul y corbata" width="720" height="840">
-    <figcaption><span class="nw">Prof. Marcos Vergara ·</span> <span class="nw">Fundador de PlayMath</span></figcaption>
+    <figcaption>Fundador de PlayMath</figcaption>
   </figure>
   <div class="quien-texto">
-  <p>Soy Profesor Especialista en Pedagogía Matemática, con más de 25 años enseñando matemática en primaria y secundaria, en Venezuela y en Perú.</p>
-  <p>Hay una idea que guía todo lo que hago: el juego como herramienta para aprender matemática.</p>
+  <p>Mi historia con la matemática empezó en las aulas de Mérida, Venezuela, en 1995. Allí enseñé durante más de veinte años en secundaria y fui coordinador pedagógico, y también preparé material para la educación de adultos a distancia. En 2017 llegué al Perú, donde seguí enseñando en primaria y secundaria y tuve el honor de ser coautor de libros escolares de Matemática. Hoy son más de 25 años dedicados a la enseñanza.</p>
+  <p>En todo ese camino vi lo mismo una y otra vez: estudiantes convencidos de que «no servían para la matemática». Con el tiempo entendí que el problema nunca fue su capacidad, sino el miedo a equivocarse. Y descubrí que la mejor forma de vencer ese miedo era la más antigua y natural que tiene el ser humano para aprender: el juego.</p>
+  </div>
+</div>
+<div class="quien-mas">
+  <h2>¿Por qué enseño jugando?</h2>
+  <ul class="razones">
+${razones}
+  </ul>
+  <figure class="cita">
+    <blockquote>«Oigo y olvido. Veo y recuerdo. Hago y aprendo.»</blockquote>
+    <figcaption>Proverbio chino</figcaption>
+  </figure>
   <h2>Mi trayectoria</h2>
   <ul class="trayectoria">
 ${trayectoria}
   </ul>
-  <p>También he compartido estrategias para enseñar las operaciones básicas con otros docentes y he elaborado material impreso y audiovisual para la educación de adultos a distancia. Esa experiencia es la base de esta biblioteca.</p>
-  <p>Como coautor pude aportar ideas lúdicas para un aprendizaje significativo, saliendo de lo tradicional y llevando la matemática a contextos reales.</p>
-  <p>En PlayMath encontrarás explicaciones claras, retos y práctica para que aprender matemática deje de dar miedo.</p>
+  <h2>¿Qué es PlayMath?</h2>
+  <p class="quien-parrafo">De esa experiencia nació PlayMath: un espacio para que cualquier estudiante, en cualquier parte del mundo, aprenda matemática con explicaciones claras, retos, práctica por niveles y medallas, sin miedo y sin dar datos personales. Es lo que aprendí en el aula, puesto al alcance de todos.</p>
+  <div class="quien-cierre">
+    <p>A mis estudiantes siempre les digo:</p>
+    <p class="lema">«Quien tiene conocimiento, tiene poder.»</p>
+    <p>Ojalá aquí encuentres ese poder.</p>
   </div>
 </div>
 <div class="botones botones-grandes">
