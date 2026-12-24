@@ -216,9 +216,11 @@ export const APRENDE = `
 ${problema({ n: 6,
   enunciado: 'Ana compra 4 cuadernos de S/ 6 cada uno y 3 lapiceros de S/ 2 cada uno. Paga con S/ 50. ¿Cuánto recibe de vuelto?',
   resaltado: 'Ana compra <mark>4 cuadernos de S/ 6 cada uno</mark> y <mark>3 lapiceros de S/ 2 cada uno</mark>. <mark>Paga con S/ 50</mark>. ¿Cuánto <mark>recibe de vuelto</mark>?',
-  analisis: [['4 cuadernos de S/ 6', '4 × 6'], ['y 3 lapiceros de S/ 2', '+ 3 × 2'], ['Paga con S/ 50» y «recibe de vuelto', '50 − (todo lo que gastó)']],
+  analisis: { titulo: 'Escribimos lo que gastó:', nombre: 'GASTO', partes: 'total cuadernos + total lapiceros',
+    lista: [['4 cuadernos de S/ 6', '4 × 6'], ['3 lapiceros de S/ 2', '3 × 2']], dato: 'Paga con S/ 50, recibe vuelto', planteo: '50 − gasto' },
+  video: 'vuelto-de-ana',
   expresion: '50 − (4 × 6 + 3 × 2)', cadena: ['50 − (4 × 6 + 3 × 2)', '50 − (24 + 6)', '50 − 30', '20'],
-  respuesta: 'Ana recibe <strong>S/ 20</strong> de vuelto, porque gastó S/ 30 y pagó con S/ 50.' })}
+  respuesta: '<strong>¿Cuánto recibe de vuelto?</strong><br>Ana recibe <strong>20 soles</strong> de vuelto.' })}
 
 ${directo({ n: 7,
   enunciado: 'Una ciclista recorre cada día 15 km de ida y 12 km de vuelta. ¿Cuántos kilómetros recorre en 4 días?',

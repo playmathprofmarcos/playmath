@@ -514,6 +514,15 @@ sup { font-size: .68em; line-height: 0; vertical-align: baseline; position: rela
 .momento-argumentar, .lara-argumentar { background: #FCEAF4; } .momento-argumentar h5, .lara-argumentar b { color: var(--magenta-texto); }
 .ejemplo-problema > .cadena { margin: 10px 0; }
 .cadena { font-weight: 900; font-size: 1.15rem; line-height: 1.75; }
+.gasto { background: #FFFBE3; border: 3px solid var(--amarillo); border-radius: 14px; padding: 10px 14px; margin: 0 0 12px; }
+.momento .gasto-titulo { font-weight: 900; margin: 0 0 6px; } .gasto-titulo span { font-weight: 700; font-size: .92em; }
+.momento .gasto ul { list-style: none; padding: 0; margin: 0; }
+.gasto li, .planteo { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding: 4px 0; }
+.gasto li strong, .planteo strong { font-size: 1.2rem; font-weight: 900; white-space: nowrap; }
+.momento .planteo { background: #fff; border-radius: 12px; padding: 8px 14px; margin: 0 0 12px; }
+.valor-final { display: inline-block; background: var(--amarillo); border-radius: 10px; padding: 0 16px; font-size: 1.35rem; }
+.video-ejemplo { margin: 18px 0 0; text-align: center; } .video-ejemplo p { margin: 0 0 8px; }
+.video-ejemplo video { width: min(100%, 300px); aspect-ratio: 9 / 16; border-radius: 20px; background: #0b1233; }
 .lara-fila { display: grid; grid-template-columns: 170px minmax(0, 1fr); border-radius: 16px; overflow: hidden; margin: 12px 0 0; }
 .lara-letra { color: #fff; padding: 14px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .lara-letra span { font-family: 'Lilita One', 'Nunito', sans-serif; font-size: 3.4rem; line-height: 1; }
