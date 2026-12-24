@@ -490,7 +490,7 @@ ${M.ESENCIAL ? `  <section id="esencial" class="parte">
   const ruta = 'quien-soy/';
   const trazo = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const trayectoria = [
-    ['<path d="M2 9 12 4l10 5-10 5Z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>', 'Profesor de Matemática, título reconocido por la SUNEDU'],
+    ['<path d="M2 9 12 4l10 5-10 5Z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>', 'Profesor de Matemática egresado de la Universidad Pedagógica Experimental Libertador (Mérida, Venezuela)'],
     ['<path d="M12 6C10 4.5 7 4 3 4v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2ZM12 6v14"/>', 'Coautor de libros escolares de Matemática para secundaria'],
     ['<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.400M18 14.5c2.200.8 3.5 2.700 3.5 5.5"/>', 'Coordinador pedagógico y tutor de secundaria'],
     ['<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" stroke-width="2.8"/>', 'Creador de material lúdico y estrategias para el aula'],
