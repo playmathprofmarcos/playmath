@@ -500,3 +500,33 @@ sup { font-size: .68em; line-height: 0; vertical-align: baseline; position: rela
 .franja-grados .rotulo{padding:6px 0 6px 12px;margin-left:4px;border-left:2px solid rgba(255,255,255,.4);color:#fff;font-weight:800;font-size:.9rem;line-height:1.2}
 @media(min-width:1101px){.cabecera .contenedor{padding-inline:16px;max-width:1500px}.franja-grados a,.franja-grados .inactivo{padding-inline:6px}.franja-grados .inactivo{min-width:3.7em}.franja-grados ul{gap:2px;align-items:center}}
 @media(min-width:1101px) and (max-width:1240px){.franja-grados a,.franja-grados .inactivo,.franja-grados .rotulo{font-size:.82rem}.franja-grados a,.franja-grados .inactivo{padding-inline:5px}}
+
+/* Problemas resueltos: Leemos, Analizamos, Resolvemos, Argumentamos */
+.ejemplo mark { background: #FFE76A; color: inherit; font-weight: 800; border-radius: 4px; padding: 0 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.momento { margin: 14px 0 0; padding: 12px 16px; border-radius: 14px; }
+.momento h5 { margin: 0 0 4px; font-family: 'Lilita One', 'Nunito', sans-serif; font-weight: 400; font-size: 1.25rem; }
+.momento p, .momento ul, .lara-texto p, .lara-texto ul { margin: 0 0 8px; }
+.momento ul, .lara-texto ul { padding-left: 1.2em; }
+.momento > :last-child, .lara-texto > :last-child { margin-bottom: 0; }
+.momento-leer, .lara-leer { background: #EAF3FB; } .momento-leer h5, .lara-leer b { color: #1F6FB5; }
+.momento-analizar, .lara-analizar { background: #EAF6EE; } .momento-analizar h5, .lara-analizar b { color: #256B42; }
+.momento-resolver, .lara-resolver { background: #FDF1E6; } .momento-resolver h5, .lara-resolver b { color: #A84E00; }
+.momento-argumentar, .lara-argumentar { background: #FCEAF4; } .momento-argumentar h5, .lara-argumentar b { color: var(--magenta-texto); }
+.ejemplo-problema > .cadena { margin: 10px 0; }
+.cadena { font-weight: 900; font-size: 1.15rem; line-height: 1.75; }
+.lara-fila { display: grid; grid-template-columns: 170px minmax(0, 1fr); border-radius: 16px; overflow: hidden; margin: 12px 0 0; }
+.lara-letra { color: #fff; padding: 14px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.lara-letra span { font-family: 'Lilita One', 'Nunito', sans-serif; font-size: 3.4rem; line-height: 1; }
+.lara-letra strong { font-size: 1.1rem; } .lara-letra small { font-size: .85rem; line-height: 1.3; }
+.lara-leer .lara-letra { background: #1F6FB5; } .lara-analizar .lara-letra { background: #256B42; }
+.lara-resolver .lara-letra { background: #A84E00; } .lara-argumentar .lara-letra { background: var(--magenta-texto); }
+.lara-texto { padding: 14px 18px; } .lara-texto b { font-size: 1.15em; font-weight: 900; }
+.lara-dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 270px); gap: 16px; align-items: center; }
+.esquema { width: 100%; background: #fff; border: 2px solid #A84E00; border-radius: 12px; padding: 8px; }
+.lara-nota { margin: 14px 0 0; font-weight: 700; }
+@media (max-width: 640px) {
+  .lara-fila, .lara-dos { grid-template-columns: minmax(0, 1fr); }
+  .lara-letra { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; text-align: left; padding: 8px 16px; }
+  .lara-letra span { font-size: 2.4rem; grid-row: span 2; } .lara-letra strong { align-self: end; } .lara-letra small { align-self: start; }
+  .lara-texto { padding: 12px 14px; } .momento { padding: 12px 14px; }
+}

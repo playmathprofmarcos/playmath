@@ -4,6 +4,8 @@
 // Toda expresión con resultado se comprueba con herramientas/verificar-tema.py.
 // Las preguntas de Plata y Oro se abren con código: NO están en este archivo porque el repositorio es público.
 
+import { directo } from '../formato.mjs';
+
 export const TEMA = {
   id: '1ro-aritmetica-u1-t2',
   slug: 'multiplicar-a-lo-grande',
@@ -309,31 +311,17 @@ export const APRENDE = `
   <p class="respuesta"><strong>Respuesta:</strong> el resultado es 2.</p>
 </article>
 
-<article class="ejemplo">
-  <h4>Ejemplo 6</h4>
-  <p>Un huerto cuadrado tiene 81 m^{2} de área. ¿Cuántos metros de malla se necesitan para rodearlo?</p>
-  ${fig('huerto')}
-  <ol class="pasos-solucion">
-    ${paso(1, 'Rodear el huerto es recorrer sus 4 lados iguales. El lado es la raíz cuadrada del área.', '4 × √{81}')}
-    ${paso(2, 'Primero la raíz: √{81} = 9, porque 9 × 9 = 81. Cada lado mide 9 m.', '4 × 9')}
-    ${paso(3, 'Luego la multiplicación: 4 × 9 = 36.', '36')}
-  </ol>
-  <p class="comprobacion"><strong>Comprobación:</strong> sumamos los cuatro lados: 9 + 9 + 9 + 9 = 36. Y el área es 9^{2} = 81.</p>
-  <p class="respuesta"><strong>Respuesta:</strong> se necesitan 36 metros de malla.</p>
-</article>
+${directo({ n: 6,
+  enunciado: 'Un huerto cuadrado tiene 81 m^{2} de área. ¿Cuántos metros de malla se necesitan para rodearlo?',
+  figura: fig('huerto'),
+  cadena: ['4 × √{81}', '4 × 9', '36'],
+  respuesta: 'se necesitan <strong>36 metros</strong> de malla, porque el huerto tiene 4 lados de 9 m.' })}
 
-<article class="ejemplo">
-  <h4>Ejemplo 7</h4>
-  <p>Cada caja cúbica se llena con 4 cubitos de largo, 4 de ancho y 4 de alto. ¿Cuántos cubitos hay en 3 cajas llenas?</p>
-  ${fig('cajas')}
-  <ol class="pasos-solucion">
-    ${paso(1, 'En una caja hay 4 × 4 × 4 cubitos, que es 4^{3}. Son 3 cajas.', '3 × 4^{3}')}
-    ${paso(2, 'Primero la potencia: 4^{3} = 64.', '3 × 64')}
-    ${paso(3, 'Luego la multiplicación: 3 × 64 = 192.', '192')}
-  </ol>
-  <p class="comprobacion"><strong>Comprobación:</strong> 192 ÷ 3 = 64 cubitos por caja, y ∛{64} = 4 cubitos por arista.</p>
-  <p class="respuesta"><strong>Respuesta:</strong> hay 192 cubitos en las 3 cajas.</p>
-</article>
+${directo({ n: 7,
+  enunciado: 'Cada caja cúbica se llena con 4 cubitos de largo, 4 de ancho y 4 de alto. ¿Cuántos cubitos hay en 3 cajas llenas?',
+  figura: fig('cajas'),
+  cadena: ['3 × 4^{3}', '3 × 64', '192'],
+  respuesta: 'hay <strong>192 cubitos</strong> en las 3 cajas, porque en cada una caben 64.' })}
 `;
 
 // ---------- Lo esencial (también se descarga en PDF: herramientas/generar-esencial.cjs) ----------

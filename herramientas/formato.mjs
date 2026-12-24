@@ -75,3 +75,29 @@ export function cifrar(objeto, codigo) {
   const datos = Buffer.concat([c.update(claro), c.final(), c.getAuthTag()]);
   return { iteraciones: ITERACIONES, sal: sal.toString('base64'), iv: iv.toString('base64'), datos: datos.toString('base64') };
 }
+
+// Problema con enunciado: Leemos, Analizamos, Resolvemos y Argumentamos, en breve.
+// analisis: pares [lo que dice, lo que representa]; cadena: líneas de la resolución.
+export function problema({ n, enunciado, resaltado, figura = '', analisis, expresion, cadena, respuesta }) {
+  const m = (c, titulo, cuerpo) => `<div class="momento momento-${c}"><h5>${titulo}</h5>${cuerpo}</div>`;
+  return `<article class="ejemplo ejemplo-problema">
+  <h4>Ejemplo ${n}</h4>
+  <p>${enunciado}</p>
+  ${figura}
+  ${m('leer', 'Leemos', `<p>Resaltamos lo que indica una operación:</p><p class="resaltado">${resaltado}</p>`)}
+  ${m('analizar', 'Analizamos', `<p>Escribimos lo que representa cada expresión:</p><ul>${analisis.map(([a, b]) => `<li>«${a}» <span class="flecha" aria-hidden="true">→</span><span class="sr-only"> significa </span> <strong>${b}</strong></li>`).join('')}</ul><p>Todo junto: <span class="expr">${expresion}</span></p>`)}
+  ${m('resolver', 'Resolvemos', `<div class="cadena">${cadena.map((l, i) => `<div>${i ? '= ' : ''}${l}</div>`).join('')}</div>`)}
+  ${m('argumentar', 'Argumentamos', `<p>${respuesta}</p>`)}
+</article>`;
+}
+
+// Problema directo: la expresión, las operaciones y la respuesta.
+export function directo({ n, enunciado, figura = '', cadena, respuesta }) {
+  return `<article class="ejemplo ejemplo-problema">
+  <h4>Ejemplo ${n}</h4>
+  <p>${enunciado}</p>
+  ${figura}
+  <div class="cadena">${cadena.map((l, i) => `<div>${i ? '= ' : ''}${l}</div>`).join('')}</div>
+  <p class="respuesta"><strong>Respuesta:</strong> ${respuesta}</p>
+</article>`;
+}

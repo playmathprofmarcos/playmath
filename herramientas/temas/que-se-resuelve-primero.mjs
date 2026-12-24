@@ -3,6 +3,8 @@
 // Notación: × para multiplicar, ÷ para dividir, − (signo menos). Todas las divisiones son exactas.
 // Toda expresión con resultado se comprueba con herramientas/verificar-tema.py.
 
+import { problema, directo } from '../formato.mjs';
+
 export const TEMA = {
   id: '1ro-aritmetica-u1-t1',
   slug: 'que-se-resuelve-primero',
@@ -52,6 +54,7 @@ export const COMPROBACIONES_APRENDE = [
   ['{40 − [5 + 3 × (9 − 6)]} ÷ 2', 13],
   ['3 × 12 + 2 × 5 − 9', 37],
   ['(36 + 3 × 4) ÷ 3', 16], ['16 × 3', 48], ['36 + 12', 48],
+  ['50 − (4 × 6 + 3 × 2)', 20], ['50 − (24 + 6)', 20],
   ['4 × (15 + 12)', 108], ['4 × 15 + 4 × 12', 108],
 ];
 
@@ -190,39 +193,42 @@ export const APRENDE = `
 <article class="ejemplo">
   <h4>Ejemplo 5</h4>
   <p>En un juego, Tomás gana 3 rondas de 12 puntos cada una y 2 rondas de 5 puntos cada una. Luego pierde 9 puntos por una penalización. ¿Cuántos puntos tiene al final?</p>
-  <ol class="pasos-solucion">
-    ${paso(1, 'Escribimos el problema como una sola expresión: lo que gana en las rondas de 12, más lo que gana en las rondas de 5, menos la penalización.', '3 × 12 + 2 × 5 − 9')}
-    ${paso(2, 'Las multiplicaciones: 3 × 12 = 36 y 2 × 5 = 10.', '36 + 10 − 9')}
-    ${paso(3, 'Suma y resta de izquierda a derecha: 36 + 10 = 46 y 46 − 9 = 37.', '37')}
-  </ol>
-  <p class="comprobacion"><strong>Comprobación:</strong> si le devolvemos los 9 puntos, tendría 37 + 9 = 46, que es lo que ganó: 36 + 10 = 46.</p>
-  <p class="respuesta"><strong>Respuesta:</strong> Tomás tiene 37 puntos al final.</p>
+  <p><strong>Usemos nuestra metodología L.A.R.A.</strong>, creada por el Prof. Marcos Vergara para resolver problemas: Leer, Analizar, Resolver y Argumentar.</p>
+  <div class="lara-fila lara-leer">
+    <div class="lara-letra"><span aria-hidden="true">L</span><strong>Leer</strong><small>Leemos dos veces para comprender</small></div>
+    <div class="lara-texto"><p><b>Leemos</b> dos veces, con cuidado, y resaltamos lo que plantea el problema:</p><p class="resaltado">En un juego, Tomás <mark>gana 3 rondas de 12 puntos cada una</mark> y <mark>2 rondas de 5 puntos cada una</mark>. Luego <mark>pierde 9 puntos</mark> por una penalización. <mark>¿Cuántos puntos tiene al final?</mark></p></div>
+  </div>
+  <div class="lara-fila lara-analizar">
+    <div class="lara-letra"><span aria-hidden="true">A</span><strong>Analizar</strong><small>Elegimos las operaciones y el orden</small></div>
+    <div class="lara-texto"><p><b>Analizamos</b> cada expresión y vemos qué operación debemos usar:</p><ul><li><strong>«3 rondas de 12»</strong>, que matemáticamente significa multiplicar: 3 × 12.</li><li><strong>«2 rondas de 5»</strong>, que matemáticamente significa multiplicar: 2 × 5.</li><li><strong>«pierde 9 puntos»</strong>, que matemáticamente significa restar: − 9.</li><li>Como gana en ambos casos, <strong>sumamos</strong> los dos resultados; como luego pierde, <strong>restamos</strong>. Al pasar de lo literal a lo numérico, queda:</li></ul><p><span class="expr-bloque">3 × 12 + 2 × 5 − 9</span></p><p><strong>Orden:</strong> primero multiplicar; luego sumar y restar de izquierda a derecha.</p></div>
+  </div>
+  <div class="lara-fila lara-resolver">
+    <div class="lara-letra"><span aria-hidden="true">R</span><strong>Resolver</strong><small>Hacemos las operaciones</small></div>
+    <div class="lara-texto"><p><b>Resolvemos</b> según el orden:</p><div class="lara-dos"><div><p><strong>Paso 1.</strong> Multiplicamos: 3 × 12 = 36 y 2 × 5 = 10.<span class="expr-bloque">36 + 10 − 9</span></p><p><strong>Paso 2.</strong> Sumamos: 36 + 10 = 46.<span class="expr-bloque">46 − 9</span></p><p><strong>Paso 3.</strong> Restamos: 46 − 9 = 37.<span class="expr-bloque">37</span></p></div><svg class="esquema" viewBox="0 0 286 230" role="img" aria-label="Esquema: 3 por 12 da 36 y 2 por 5 da 10; 36 más 10 da 46; 46 menos 9 da 37"><g stroke="#2F6FD0" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M60 42L72 68M72.6 59.0L72 68L64.8 62.6"/><path d="M172 42L167 68M172.7 61.1L167 68L164.3 59.4"/><path d="M252 42L247 68M252.7 61.1L247 68L244.3 59.4"/><path d="M80 102L114 128M110.3 119.8L114 128L105.1 126.6"/><path d="M163 102L130 128M138.9 126.5L130 128L133.5 119.7"/><path d="M244 102L220 128M228.5 125.1L220 128L222.2 119.3"/><path d="M126 162L158 188M154.6 179.7L158 188L149.1 186.4"/><path d="M214 162L178 188M186.9 186.9L178 188L181.9 179.9"/></g><g font-family="Nunito,sans-serif" font-weight="900" font-size="24" text-anchor="middle"><text x="56" y="32" fill="#A84E00">3 × 12</text><text x="118" y="32" fill="#1B2A6B">+</text><text x="172" y="32" fill="#A84E00">2 × 5</text><text x="222" y="32" fill="#1B2A6B">−</text><text x="252" y="32" fill="#1B2A6B">9</text><text x="24" y="92" fill="#1B2A6B">=</text><text x="76" y="92" fill="#A84E00">36</text><text x="122" y="92" fill="#1B2A6B">+</text><text x="166" y="92" fill="#A84E00">10</text><text x="212" y="92" fill="#1B2A6B">−</text><text x="246" y="92" fill="#1B2A6B">9</text><text x="24" y="152" fill="#1B2A6B">=</text><text x="122" y="152" fill="#A84E00">46</text><text x="172" y="152" fill="#1B2A6B">−</text><text x="216" y="152" fill="#1B2A6B">9</text><text x="24" y="212" fill="#1B2A6B">=</text><text x="168" y="212" fill="#A84E00">37</text></g></svg></div></div>
+  </div>
+  <div class="lara-fila lara-argumentar">
+    <div class="lara-letra"><span aria-hidden="true">A</span><strong>Argumentar</strong><small>Respondemos la pregunta de forma clara y coherente</small></div>
+    <div class="lara-texto"><p><b>Argumentamos</b> con una respuesta coherente a la pregunta:</p><p><strong>¿Cuántos puntos tiene al final?</strong></p><p>Tomás tiene <strong>37 puntos</strong> al final. Porque ganó 36 + 10 = 46 puntos y perdió 9: 46 − 9 = 37.</p></div>
+  </div>
+  <p class="lara-nota">En el siguiente problema aplicamos los mismos cuatro momentos, de forma breve.</p>
 </article>
 
-<article class="ejemplo">
-  <h4>Ejemplo 6</h4>
-  <p>Una ciclista recorre cada día 15 km de ida y 12 km de vuelta. ¿Cuántos kilómetros recorre en 4 días?</p>
-  <ol class="pasos-solucion">
-    ${paso(1, 'Cada día recorre 15 + 12 km, y eso se repite 4 veces. La suma va entre paréntesis porque debe hacerse antes de multiplicar.', '4 × (15 + 12)')}
-    ${paso(2, 'El paréntesis: 15 + 12 = 27.', '4 × 27')}
-    ${paso(3, 'La multiplicación: 4 × 27 = 108.', '108')}
-  </ol>
-  <p class="comprobacion"><strong>Comprobación:</strong> con la propiedad distributiva, 4 × 15 + 4 × 12 = 60 + 48 = 108.</p>
-  <p class="respuesta"><strong>Respuesta:</strong> la ciclista recorre 108 km en 4 días.</p>
-</article>
+${problema({ n: 6,
+  enunciado: 'Ana compra 4 cuadernos de S/ 6 cada uno y 3 lapiceros de S/ 2 cada uno. Paga con S/ 50. ¿Cuánto recibe de vuelto?',
+  resaltado: 'Ana compra <mark>4 cuadernos de S/ 6 cada uno</mark> y <mark>3 lapiceros de S/ 2 cada uno</mark>. <mark>Paga con S/ 50</mark>. ¿Cuánto <mark>recibe de vuelto</mark>?',
+  analisis: [['4 cuadernos de S/ 6', '4 × 6'], ['y 3 lapiceros de S/ 2', '+ 3 × 2'], ['Paga con S/ 50» y «recibe de vuelto', '50 − (todo lo que gastó)']],
+  expresion: '50 − (4 × 6 + 3 × 2)', cadena: ['50 − (4 × 6 + 3 × 2)', '50 − (24 + 6)', '50 − 30', '20'],
+  respuesta: 'Ana recibe <strong>S/ 20</strong> de vuelto, porque gastó S/ 30 y pagó con S/ 50.' })}
 
-<article class="ejemplo">
-  <h4>Ejemplo 7</h4>
-  <p>Tres amigas compran una pizza de 36 monedas y 3 jugos de 4 monedas cada uno. Pagan todo en partes iguales. ¿Cuánto paga cada una?</p>
-  <ol class="pasos-solucion">
-    ${paso(1, 'Primero hay que saber cuánto cuesta todo, y después repartir entre las 3. El total va entre paréntesis porque se calcula antes de dividir.', '(36 + 3 × 4) ÷ 3')}
-    ${paso(2, 'Dentro del paréntesis, primero la multiplicación: 3 × 4 = 12.', '(36 + 12) ÷ 3')}
-    ${paso(3, 'Terminamos el paréntesis: 36 + 12 = 48.', '48 ÷ 3')}
-    ${paso(4, 'Al final la división: 48 ÷ 3 = 16.', '16')}
-  </ol>
-  <p class="comprobacion"><strong>Comprobación:</strong> si cada una paga 16 monedas, entre las tres pagan 16 × 3 = 48, que es lo que cuesta todo: 36 + 12 = 48.</p>
-  <p class="respuesta"><strong>Respuesta:</strong> cada amiga paga 16 monedas.</p>
-</article>
+${directo({ n: 7,
+  enunciado: 'Una ciclista recorre cada día 15 km de ida y 12 km de vuelta. ¿Cuántos kilómetros recorre en 4 días?',
+  cadena: ['4 × (15 + 12)', '4 × 27', '108'],
+  respuesta: 'la ciclista recorre <strong>108 km</strong> en 4 días, porque cada día recorre 27 km.' })}
+
+${directo({ n: 8,
+  enunciado: 'Tres amigas compran una pizza de S/ 36 y 3 jugos de S/ 4 cada uno. Pagan todo en partes iguales. ¿Cuánto paga cada una?',
+  cadena: ['(36 + 3 × 4) ÷ 3', '(36 + 12) ÷ 3', '48 ÷ 3', '16'],
+  respuesta: 'cada amiga paga <strong>S/ 16</strong>, porque todo cuesta S/ 48 y lo reparten entre 3.' })}
 `;
 
 // ---------- Practica ----------
@@ -256,8 +262,8 @@ export const PRACTICA = {
   plata: [
     { tipo: 'opcion', enunciado: '¿Qué operación se hace primero en <span class="expr">30 − [4 + 2 × (7 − 3)]</span>?', opciones: ['7 − 3', '2 × 7', '30 − 4'], expr: '30 − [4 + 2 × (7 − 3)]', valor: 18,
       pista: 'Busca el signo de agrupación que está más adentro.', solucion: 'Primero 7 − 3 = 4. Luego 2 × 4 = 8, 4 + 8 = 12 y 30 − 12 = 18.' },
-    { tipo: 'numero', enunciado: 'Diego tenía 18 monedas. Gastó 2 en un lápiz y 4 en un borrador. Su hermana ahorró el triple de lo que le quedó a Diego. ¿Cuántas monedas ahorró su hermana?', expr: '[18 − (2 + 4)] × 3', valor: 36,
-      pista: 'Primero lo que gastó Diego (2 + 4), luego lo que le quedó, y al final el triple.', solucion: '[18 − (2 + 4)] × 3 = [18 − 6] × 3 = 12 × 3 = 36 monedas.' },
+    { tipo: 'numero', enunciado: 'Diego tenía S/ 18. Gastó S/ 2 en un lápiz y S/ 4 en un borrador. Su hermana ahorró el triple de lo que le quedó a Diego. ¿Cuántos soles ahorró su hermana?', expr: '[18 − (2 + 4)] × 3', valor: 36,
+      pista: 'Primero lo que gastó Diego (2 + 4), luego lo que le quedó, y al final el triple.', solucion: '[18 − (2 + 4)] × 3 = [18 − 6] × 3 = 12 × 3 = 36. Su hermana ahorró S/ 36.' },
     { tipo: 'opcion', enunciado: 'En una excursión, 2 adultos y 3 niños se reparten en partes iguales 60 caramelos. Luego cada uno regala 8. ¿Qué expresión calcula cuántos caramelos le quedan a cada uno?', opciones: ['60 ÷ (2 + 3) − 8', '60 ÷ 2 + 3 − 8', '60 − 8 × (2 + 3)'], expr: '60 ÷ (2 + 3) − 8', valor: 4, otras: [['60 ÷ 2 + 3 − 8', 25], ['60 − 8 × (2 + 3)', 20]],
       pista: 'Se reparte entre todas las personas: 2 + 3. Ese total va entre paréntesis.', solucion: '60 ÷ (2 + 3) − 8 = 60 ÷ 5 − 8 = 12 − 8 = 4 caramelos para cada uno.' },
     { tipo: 'numero', enunciado: 'Cada caja tiene 9 manzanas rojas y 6 verdes. Una frutería compra 11 cajas y regala 7 cajas a un comedor. ¿Cuántas manzanas le quedan a la frutería?', expr: '(9 + 6) × (11 − 7)', valor: 60,
@@ -276,8 +282,8 @@ export const PRACTICA = {
       pista: 'Prueba encerrar una resta o una suma, para que se haga antes de multiplicar.', solucion: '4 × (5 − 2) + 1 = 4 × 3 + 1 = 12 + 1 = 13.' },
   ],
   oro: [
-    { tipo: 'numero', enunciado: 'En la tienda del colegio, Valeria compra 3 cuadernos de 7 monedas cada uno y 4 lápices de 2 monedas cada uno. Paga con 50 monedas. ¿Cuántas monedas recibe de cambio?', expr: '50 − (3 × 7 + 4 × 2)', valor: 21,
-      pista: 'Calcula primero cuánto gasta en total: 3 × 7 + 4 × 2. Luego réstalo de 50.', solucion: '50 − (3 × 7 + 4 × 2) = 50 − (21 + 8) = 50 − 29 = 21. Recibe 21 monedas de cambio.' },
+    { tipo: 'numero', enunciado: 'En la tienda del colegio, Valeria compra 3 cuadernos de S/ 7 cada uno y 4 lápices de S/ 2 cada uno. Paga con S/ 50. ¿Cuántos soles recibe de vuelto?', expr: '50 − (3 × 7 + 4 × 2)', valor: 21,
+      pista: 'Calcula primero cuánto gasta en total: 3 × 7 + 4 × 2. Luego réstalo de 50.', solucion: '50 − (3 × 7 + 4 × 2) = 50 − (21 + 8) = 50 − 29 = 21. Recibe S/ 21 de vuelto.' },
     { tipo: 'numero', enunciado: 'En un partido de baloncesto, un equipo anotó 12 canastas de 2 puntos, 5 triples de 3 puntos y 9 tiros libres de 1 punto. ¿Cuántos puntos anotó en total?', expr: '12 × 2 + 5 × 3 + 9 × 1', valor: 48,
       pista: 'Multiplica cada tipo de tiro por sus puntos y luego suma.', solucion: '12 × 2 + 5 × 3 + 9 × 1 = 24 + 15 + 9 = 48 puntos.' },
     { tipo: 'numero', enunciado: 'Un bus sale con 38 pasajeros. En la primera parada bajan 9 y suben 14. En la segunda parada bajan 21. ¿Cuántos pasajeros quedan en el bus?', expr: '38 − 9 + 14 − 21', valor: 22,
@@ -288,8 +294,8 @@ export const PRACTICA = {
       pista: 'Lo que le queda va entre paréntesis, porque se calcula antes de repartir.', solucion: '(6 × 25 − 40) ÷ 2 = (150 − 40) ÷ 2 = 110 ÷ 2 = 55 monedas para cada uno.' },
     { tipo: 'numero', enunciado: 'Para un cumpleaños se preparan 4 jarras de jugo que alcanzan para 6 vasos cada una y 3 botellas que alcanzan para 8 vasos cada una. Si cada invitado toma 2 vasos, ¿para cuántos invitados alcanza?', expr: '(4 × 6 + 3 × 8) ÷ 2', valor: 24,
       pista: 'Calcula primero el total de vasos y luego divide entre 2.', solucion: '(4 × 6 + 3 × 8) ÷ 2 = (24 + 24) ÷ 2 = 48 ÷ 2 = 24 invitados.' },
-    { tipo: 'opcion', enunciado: 'Un club de fútbol compra 3 pelotas de 45 monedas cada una y 2 redes de 30 monedas cada una. Cinco entrenadores pagan la compra en partes iguales. ¿Qué expresión calcula cuánto paga cada uno?', opciones: ['(3 × 45 + 2 × 30) ÷ 5', '3 × 45 + 2 × 30 ÷ 5', '3 × (45 + 2) × 30 ÷ 5'], expr: '(3 × 45 + 2 × 30) ÷ 5', valor: 39, otras: [['3 × 45 + 2 × 30 ÷ 5', 147], ['3 × (45 + 2) × 30 ÷ 5', 846]],
-      pista: 'Primero se calcula el total de la compra y después se reparte entre los cinco.', solucion: '(3 × 45 + 2 × 30) ÷ 5 = (135 + 60) ÷ 5 = 195 ÷ 5 = 39 monedas cada uno.' },
+    { tipo: 'opcion', enunciado: 'Un club de fútbol compra 3 pelotas de S/ 45 cada una y 2 redes de S/ 30 cada una. Cinco entrenadores pagan la compra en partes iguales. ¿Qué expresión calcula cuánto paga cada uno?', opciones: ['(3 × 45 + 2 × 30) ÷ 5', '3 × 45 + 2 × 30 ÷ 5', '3 × (45 + 2) × 30 ÷ 5'], expr: '(3 × 45 + 2 × 30) ÷ 5', valor: 39, otras: [['3 × 45 + 2 × 30 ÷ 5', 147], ['3 × (45 + 2) × 30 ÷ 5', 846]],
+      pista: 'Primero se calcula el total de la compra y después se reparte entre los cinco.', solucion: '(3 × 45 + 2 × 30) ÷ 5 = (135 + 60) ÷ 5 = 195 ÷ 5 = 39. Cada uno paga S/ 39.' },
     { tipo: 'ordenar', enunciado: 'Ordena los pasos para resolver <span class="expr">{3 × [20 − (5 + 1) × 2] + 6} ÷ 6</span>. Tócalos en el orden correcto.', pasos: ['5 + 1 = 6', '6 × 2 = 12', '20 − 12 = 8', '3 × 8 = 24', '24 + 6 = 30', '30 ÷ 6 = 5'], expr: '{3 × [20 − (5 + 1) × 2] + 6} ÷ 6', valor: 5,
       pista: 'De adentro hacia afuera: paréntesis, corchete, llave y al final la división. Dentro de cada uno, respeta la escalera.', solucion: 'El orden es: 5 + 1 = 6; 6 × 2 = 12; 20 − 12 = 8; 3 × 8 = 24; 24 + 6 = 30; al final 30 ÷ 6 = 5.' },
     { tipo: 'error', enunciado: 'Andrés resolvió <span class="expr">36 − 4 × (2 + 3) ÷ 2</span> así. ¿En qué paso se equivocó?', pasos: ['2 + 3 = 5', '4 × 5 = 20', '36 − 20 = 16', '16 ÷ 2 = 8'], mal: 2, expr: '36 − 4 × (2 + 3) ÷ 2', valor: 26,
