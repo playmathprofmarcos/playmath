@@ -214,13 +214,12 @@ a.tarjeta:hover { transform: translateY(-3px); border-color: var(--amarillo); }
 .pie .redes a { color: var(--amarillo); }
 .pie .legal { font-size: .85rem; color: #C9D0EE; margin: 0; }
 
-/* Quién soy: texto de unas 70 letras por línea y foto al costado */
-.quien-soy { display: grid; grid-template-columns: minmax(0, 33rem) 280px; grid-template-rows: auto 1fr; gap: 0 48px; justify-content: center; align-items: start; }
-.quien-saludo { grid-column: 1; grid-row: 1; }
-.quien-texto { grid-column: 1; grid-row: 2; }
-.quien-mas { max-width: calc(33rem + 328px); margin: 0 auto; }
-.quien-mas h2 { margin-top: 1.4em; }
-.quien-parrafo { max-width: 33rem; }
+/* Quién soy: texto de unas 70 letras por línea; al costado, foto y trayectoria.
+   En celular todo va en una columna y la trayectoria baja después de la frase (order). */
+.quien-soy { display: grid; grid-template-columns: minmax(0, 33rem) 280px; gap: 0 48px; justify-content: center; align-items: start; }
+.quien-lema, .quien-soy > .cita, .quien-que-es { grid-column: 1 / -1; }
+.quien-trayectoria h2 { margin: 1.1em 0 .6em; font-size: 1.35rem; }
+.quien-parrafo { max-width: 33rem; margin-bottom: 0; }
 .quien-texto > p, .quien-parrafo { text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 6 3 3; }
 .cita { margin: 28px 0 36px; padding: 6px 0 6px 22px; border-left: 6px solid var(--magenta); }
 .cita blockquote { margin: 0; font-size: 1.3rem; font-weight: 800; line-height: 1.4; }
@@ -228,18 +227,28 @@ a.tarjeta:hover { transform: translateY(-3px); border-color: var(--amarillo); }
 .quien-lema { margin: 32px 0 0; text-align: center; }
 .quien-lema p { margin: 0; font-size: 1.1rem; }
 .quien-lema .lema { margin: 10px 0 0; font-size: clamp(1.7rem, 5.5vw, 2.4rem); font-weight: 900; font-style: italic; line-height: 1.25; color: var(--magenta-texto); text-wrap: balance; }
-.foto-autor { grid-column: 2; grid-row: 1 / span 2; margin: 6px 0 0; }
+.foto-autor { margin: 6px 0 0; }
 .foto-autor img { width: 100%; background: #FFFFFF; border: 5px solid var(--celeste); border-radius: 24px; }
 .foto-autor figcaption { margin-top: 10px; font-size: .72rem; font-weight: 700; line-height: 1.4; text-align: center; color: var(--texto-suave); }
-.trayectoria { list-style: none; margin: 0 0 1.4em; padding: 0; display: grid; gap: 12px; }
-.trayectoria li { display: flex; align-items: center; gap: 14px; font-weight: 700; line-height: 1.35; }
-.trayectoria svg { flex: 0 0 44px; width: 44px; height: 44px; padding: 9px; border-radius: 14px; color: var(--azul); background: var(--amarillo); }
+.trayectoria { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.trayectoria li { display: flex; align-items: center; gap: 12px; font-size: .88rem; font-weight: 700; line-height: 1.35; }
+.trayectoria svg { flex: 0 0 38px; width: 38px; height: 38px; padding: 8px; border-radius: 12px; color: var(--azul); background: var(--amarillo); }
 .trayectoria li:nth-child(even) svg { background: var(--celeste); }
 .botones-grandes { justify-content: center; gap: 14px; margin-top: 28px; }
 .botones-grandes .boton { padding: 16px 32px; font-size: 1.15rem; }
-@media (max-width: 900px) { .quien-soy { grid-template-columns: minmax(0, 1fr) 220px; gap: 0 32px; } }
+@media (max-width: 900px) { .quien-soy { grid-template-columns: minmax(0, 1fr) 240px; gap: 0 32px; } }
 @media (max-width: 720px) {
-  .quien-soy { display: block; }
+  .quien-soy { display: flex; flex-direction: column; align-items: stretch; }
+  .quien-izquierda, .quien-derecha { display: contents; }
+  .foto-autor { order: 1; }
+  .quien-texto { order: 2; }
+  .quien-lema { order: 3; margin-top: calc(32px - 1em); }
+  .quien-trayectoria { order: 4; }
+  .quien-soy > .cita { order: 5; }
+  .quien-que-es { order: 6; }
+  .quien-trayectoria h2 { margin: 1.4em 0 .5em; font-size: clamp(1.4rem, 3.6vw, 1.8rem); }
+  .trayectoria li { gap: 14px; font-size: inherit; }
+  .trayectoria svg { flex-basis: 44px; width: 44px; height: 44px; padding: 9px; border-radius: 14px; }
   .quien-saludo { text-align: center; }
   .foto-autor { margin: 0 0 24px; }
   .foto-autor img { width: min(180px, 50vw); margin: 0 auto; }
