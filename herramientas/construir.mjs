@@ -508,7 +508,7 @@ ${M.ESENCIAL ? `  <section id="esencial" class="parte">
   <div class="quien-texto">
   <p>Soy docente especialista en Pedagogía Matemática, con más de 25 años de experiencia en educación primaria y secundaria en Venezuela y en el Perú, y en educación de adultos a distancia en Venezuela.</p>
   <p>En todos estos años enseñando esta ciencia, entendí que la matemática es como la columna vertebral del ser humano: nos sostiene y nos da estructura. No solo sirve para resolver un problema en el cuaderno, sino que además nos enseña a tomar decisiones en la vida y nos da una base sólida de conocimientos útiles para enfrentar el día a día. Detrás de cada «no puedo» hay un estudiante con miedo a equivocarse, y es justamente ahí donde, con mi metodología de enseñanza, busco que la matemática sea fácil de aprender para todos los estudiantes.</p>
-  <p>Por eso enseño jugando. El juego es la forma más natural que tiene el ser humano para aprender: quita el miedo, convierte al estudiante en protagonista y le permite pasar de la acción al concepto, a su propio ritmo. Jugando, prueba, se equivoca, corrige y descubre por sí mismo.</p>
+  <p>Por eso considero que usar el juego como herramienta es la forma más efectiva de enseñar matemática: quita el miedo, convierte al estudiante en protagonista y le permite pasar de la acción al concepto, a su propio ritmo. En inicial y primaria es fundamental, porque ahí se construye la base; un estudiante que llega con una base sólida aprende todo lo demás con mayor facilidad. Y en secundaria, el juego se transforma en retos y desafíos que mantienen viva esa curiosidad.</p>
   </div>
 </div>
 <div class="quien-mas">
