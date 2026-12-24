@@ -110,11 +110,12 @@ function pagina({ ruta, titulo, descripcion, cuerpo, migas = [] }) {
   <div class="contenedor">
     <a class="marca" href="${e('')}"><img src="${r('assets/img/logo-playmath-240.png')}" alt="" width="44" height="44">${NOMBRE_MARCA}</a>
     <div class="menu-principal">
-      <nav class="franja franja-grados" aria-label="Grados"><ul>${grados}${items}</ul></nav>
+      <nav class="franja franja-grados" aria-label="Grados"><ul><li><a href="${e('')}#grados">Primaria${pronto}</a></li><li class="rotulo">Secundaria:</li>${grados}${items}</ul></nav>
       <nav class="franja franja-zonas" aria-label="Zonas de 1.° de secundaria"><ul>${zonas}</ul></nav>
     </div>
     <details class="menu-movil"><summary>Menú</summary><div class="menu-movil-panel">
-      <p class="menu-grupo">Grados</p><ul class="menu-lista">${grados}</ul>
+      <p class="menu-grupo">Primaria</p><ul class="menu-lista">${[1, 2, 3, 4, 5, 6].map((n) => `<li><span class="inactivo">${n}.°${pronto}</span></li>`).join('')}</ul>
+      <p class="menu-grupo">Secundaria</p><ul class="menu-lista">${grados}</ul>
       <p class="menu-grupo">Zonas de 1.° de secundaria</p><ul class="menu-lista menu-zonas">${zonas}</ul>
       <p class="menu-grupo">Más</p><ul class="menu-lista">${items}</ul>
     </div></details>
@@ -175,63 +176,24 @@ function tarjetaTema(tema, n, estado, href) {
 // ---------- Páginas ----------
 const paginas = [];
 
-// Inicio
+// Inicio (el diseño está en herramientas/inicio.html)
 {
   const ruta = '';
   const e = (h) => enlace(ruta, h);
-  const grados = GRADOS.map((g) => g.activo
-    ? `<a class="tarjeta grado activo" href="${e(g.slug + '/')}"><span class="numero">${g.corto}</span><strong>${g.corto === 'Pre' ? 'Pre' : 'de secundaria'}</strong><br><span>¡Empieza aquí!</span></a>`
-    : `<div class="tarjeta grado inactiva"><span class="numero">${g.corto}</span><strong>${g.corto === 'Pre' ? '&nbsp;' : 'de secundaria'}</strong><br><span class="etiqueta etiqueta-pronto">Próximamente</span></div>`).join('\n');
-  const cuerpo = `
-<section class="portada">
-  <div class="contenedor">
-    <div>
-      <h1 class="h1-marca">${NOMBRE_MARCA}</h1>
-      <p class="bajada">Biblioteca virtual de matemática del Prof. Marcos Vergara</p>
-      <p>Explicaciones claras, retos y práctica para que aprender matemática deje de dar miedo. Sin cuentas y sin registro: entras y aprendes.</p>
-      <div class="botones"><a class="boton boton-principal" href="${e('1ro/')}">Entrar a 1.° de secundaria</a><a class="boton boton-secundario" href="${e('para-padres/')}">Información para padres</a></div>
-      <p id="continuar" class="aviso aviso-amarillo" hidden>Sigue donde te quedaste: <a href="#">tema</a></p>
-    </div>
-    <img class="ilustracion" src="${recurso(ruta, 'assets/img/leon-bienvenida.png')}" alt="Leoncito de PlayMath rodeado de números" width="340" height="340">
-  </div>
-</section>
-<section class="seccion"><div class="contenedor">
-  <h2 id="titulo-buscador">Busca un tema</h2>
-  <div class="buscador" id="buscador" hidden>
-    <input type="search" id="buscar" autocomplete="off" aria-labelledby="titulo-buscador" aria-describedby="ayuda-buscar" aria-controls="resultados-buscar">
-    <p id="ayuda-buscar">Por ejemplo: raíz cuadrada, potencias o paréntesis. No importa si se te va una tilde o una letra.</p>
-    <div id="resultados-buscar" aria-live="polite"></div>
-  </div>
-  <noscript><p>Para usar el buscador, activa JavaScript en tu navegador.</p></noscript>
-</div></section>
-<section class="seccion"><div class="contenedor">
-  <h2>Elige tu grado</h2>
-  <div class="rejilla rejilla-grados">
-${grados}
-  </div>
-</div></section>
-<section class="seccion"><div class="contenedor">
-  <h2>¿Cómo se aprende en PlayMath?</h2>
-  <p class="intro">Cada tema tiene cuatro partes. El Reto, Aprende y el nivel Bronce de Practica son siempre gratis.</p>
-  <div class="rejilla">
-    <div class="tarjeta paso">${ICONOS.reto}<div><h3>Reto 10 s</h3><p>Una pregunta rápida para despertar tu curiosidad.</p></div></div>
-    <div class="tarjeta paso">${ICONOS.aprende}<div><h3>Aprende</h3><p>La explicación completa, con ejemplos resueltos paso a paso.</p></div></div>
-    <div class="tarjeta paso">${ICONOS.practica}<div><h3>Practica</h3><p>Ejercicios interactivos con pistas y soluciones.</p></div></div>
-    <div class="tarjeta paso">${ICONOS.candado}<div><h3>Material completo</h3><p>Fichas, solucionario, evaluaciones, videos y problemas avanzados.</p><span class="candado-texto">Con código de acceso</span></div></div>
-  </div>
-</div></section>
-<section class="seccion"><div class="contenedor">
-  <h2>Gana medallas practicando</h2>
-  <p class="intro">En Practica hay tres niveles. Con 8 o más respuestas correctas de 10, ganas la medalla del nivel. Tus medallas se guardan solo en este dispositivo.</p>
-  ${MEDALLAS}
-</div></section>
-<section class="seccion"><div class="contenedor">
-  <div class="tarjeta franja-celeste">
-    <h2>Hola, soy el Prof. Marcos Vergara</h2>
-    <p>Docente especialista en Pedagogía Matemática, con más de 25 años de experiencia enseñando en primaria y secundaria. Creo que la matemática se aprende mejor jugando, y por eso nació PlayMath.</p>
-    <p style="margin:0"><a href="${e('quien-soy/')}">Conoce más sobre mí</a></p>
-  </div>
-</div></section>
+  const paso = (icono, titulo, texto, nota) => `<li>${icono}<div><h3>${titulo}</h3><p>${texto}</p>${nota}</div></li>`;
+  const listos = (z) => z.unidades.flatMap((u) => u.temas).filter((t) => t.ruta).length;
+  const datos = {
+    PASOS: paso(ICONOS.reto, 'Reto 10 s', 'Una pregunta rápida para despertar tu curiosidad.', '<b>Gratis</b>')
+      + paso(ICONOS.aprende, 'Aprende', 'La explicación completa, con ejemplos resueltos paso a paso.', '<b>Gratis</b>')
+      + paso(ICONOS.practica, 'Practica', 'Ejercicios interactivos con pistas y soluciones.', '<b>Nivel Bronce gratis</b>')
+      + paso(ICONOS.candado, 'Material completo', 'Fichas, solucionario, evaluaciones, videos y problemas avanzados.', '<b class="cod">Con código de acceso</b>'),
+    ZONAS: ZONAS.map((z) => { const k = listos(z); return `<li class="${k ? 'si' : ''}"><a href="${e('1ro/' + z.slug + '/')}">${z.nombre}<small>${k ? (k === 1 ? '1 tema listo' : k + ' temas listos') : 'Próximamente'}</small></a></li>`; }).join(''),
+    MED: ['bronce', 'plata', 'oro'].map((m) => `<div>${medalla(m)}${{ bronce: 'Bronce', plata: 'Plata', oro: 'Oro' }[m]}</div>`).join(''),
+    WA: wa('Hola, Prof. Marcos. Tengo una consulta sobre PlayMath.'),
+  };
+  const plantilla = fs.readFileSync(path.join(RAIZ_VER, 'herramientas/inicio.html'), 'utf8')
+    .replace(/^<!--.*-->\n/, '').replace(/\{\{(\w+)\}\}/g, (m, k) => datos[k]);
+  const cuerpo = `${plantilla}
 <script type="application/json" id="datos-buscador">${JSON.stringify(ZONAS.flatMap((z) => z.unidades.flatMap((u) => u.temas.map((t) => ({ t: t.titulo, f: t.formal, z: z.nombre, u: e(t.ruta || `1ro/${z.slug}/`), d: !!t.ruta, p: [...(t.palabras || []), ...(PALABRAS[t.titulo] || [])] }))))).replace(/</g, '\\u003c')}</script>
 <script src="${recurso(ruta, 'assets/js/buscador.js')}${ver('assets/js/buscador.js')}" defer></script>`;
   paginas.push({ ruta, html: pagina({ ruta, titulo: 'Inicio', descripcion: 'PlayMath, biblioteca virtual de matemática del Prof. Marcos Vergara: retos, explicaciones y práctica gratis para secundaria. Sin cuentas ni registro.', cuerpo }) });
@@ -546,8 +508,8 @@ function pulir(html) {
   const texto = (txt) => nwEcuaciones(txt)
     .replace(/(\d)\.°/g, '<span class="nw">$1.°</span>')
     .replace(/Nivel \+/g, 'Nivel +');
-  const cuerpo = html.slice(i).split(/(<script[\s\S]*?<\/script>)/)
-    .map((parte) => parte.startsWith('<script') ? parte : parte.replace(/>([^<]+)</g, (m, txt) => '>' + texto(txt) + '<'))
+  const cuerpo = html.slice(i).split(/(<(?:script|style|svg)[\s\S]*?<\/(?:script|style|svg)>)/)
+    .map((parte) => /^<(script|style|svg)/.test(parte) ? parte : parte.replace(/>([^<]+)</g, (m, txt) => '>' + texto(txt) + '<'))
     .join('');
   return html.slice(0, i) + cuerpo;
 }

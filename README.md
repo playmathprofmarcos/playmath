@@ -13,6 +13,7 @@ node herramientas/construir.mjs --vista-previa --salida /ruta   # copia navegabl
 ```
 
 - `herramientas/datos-1ro.mjs`: lista aprobada de temas de 1.° de secundaria.
+- `herramientas/inicio.html`: diseño de la página de inicio (portada, reto del cuadrado, grados).
 - `assets/`: estilos, JavaScript, fuentes (Nunito, licencia OFL) e imágenes.
 - `herramientas/temas/`: contenido de cada tema. Las potencias y raíces se escriben `2^{3}`, `√{49}` y `∛{125}`.
 - `herramientas/verificar-tema.py`: comprueba todos los cálculos de un tema.

@@ -493,3 +493,10 @@ sup { font-size: .68em; line-height: 0; vertical-align: baseline; position: rela
 .buscador > p { color: var(--texto-suave); margin: 8px 4px 14px; }
 .tema-enlace .etiqueta { margin-top: 8px; }
 .tema-enlace.tema-pronto { border-color: var(--borde); box-shadow: none; }
+
+/* Menú con Primaria y Secundaria */
+.menu-movil summary{min-height:44px;display:flex;align-items:center}
+.menu-movil-panel a{min-height:44px}
+.franja-grados .rotulo{padding:6px 0 6px 12px;margin-left:4px;border-left:2px solid rgba(255,255,255,.4);color:#fff;font-weight:800;font-size:.9rem;line-height:1.2}
+@media(min-width:1101px){.cabecera .contenedor{padding-inline:16px;max-width:1500px}.franja-grados a,.franja-grados .inactivo{padding-inline:6px}.franja-grados .inactivo{min-width:3.7em}.franja-grados ul{gap:2px;align-items:center}}
+@media(min-width:1101px) and (max-width:1240px){.franja-grados a,.franja-grados .inactivo,.franja-grados .rotulo{font-size:.82rem}.franja-grados a,.franja-grados .inactivo{padding-inline:5px}}
