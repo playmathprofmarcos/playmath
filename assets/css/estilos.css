@@ -221,6 +221,7 @@ a.tarjeta:hover { transform: translateY(-3px); border-color: var(--amarillo); }
 .quien-mas { max-width: calc(33rem + 328px); margin: 0 auto; }
 .quien-mas h2 { margin-top: 1.4em; }
 .quien-parrafo { max-width: 33rem; }
+.quien-texto > p, .quien-parrafo { text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 6 3 3; }
 .cita { margin: 28px 0 36px; padding: 6px 0 6px 22px; border-left: 6px solid var(--magenta); }
 .cita blockquote { margin: 0; font-size: 1.3rem; font-weight: 800; line-height: 1.4; }
 .cita figcaption { margin-top: 6px; font-size: .85rem; color: var(--texto-suave); }
