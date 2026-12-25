@@ -597,6 +597,7 @@
   'use strict';
   var indice = document.querySelector('.indice-lateral');
   if (!indice) return;
+  var lista = indice.querySelector('.indice-lista');
   var enlaces = [].slice.call(indice.querySelectorAll('a[href^="#"]'));
   var destinos = enlaces.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
   var actual = null, pendiente = false;
@@ -611,8 +612,8 @@
     if (elegido) {
       elegido.setAttribute('aria-current', 'location');
       // En pantallas bajas el índice se desplaza solo para que la parte actual quede a la vista.
-      indice.scrollTop += elegido.getBoundingClientRect().top - indice.getBoundingClientRect().top - indice.clientHeight / 2;
-    } else indice.scrollTop = 0;
+      lista.scrollTop += elegido.getBoundingClientRect().top - lista.getBoundingClientRect().top - lista.clientHeight / 2;
+    } else lista.scrollTop = 0;
     actual = elegido;
   }
   function pedir() { if (!pendiente) { pendiente = true; window.requestAnimationFrame(marcar); } }
