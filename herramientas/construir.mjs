@@ -297,7 +297,8 @@ for (const t of TEMAS_LISTOS) {
   const json = JSON.stringify(datosJs).replace(/</g, '\\u003c');
   const indice = [...M.APRENDE.matchAll(/<h3 id="([^"]+)">([^<]+)<\/h3>/g)].map((m) => `<li><a href="#${m[1]}">${m[2]}</a></li>`).join('');
   const cuerpo = `
-<div class="contenedor">
+<div class="contenedor con-indice">
+<div class="tema-principal">
   <header class="tema-cabecera">
     <p class="antetitulo">Aritmética · Unidad 1 · Tema ${t.n}</p>
     <h1 class="titulo-tema">${esc(M.TEMA.titulo)}</h1>
@@ -351,6 +352,14 @@ ${M.ESENCIAL ? `  <section id="esencial" class="parte">
     <a class="boton boton-secundario" href="${e('1ro/' + z.slug + '/')}">Volver a ${esc(z.nombre)}</a>
     <p>Siguiente tema: ${siguiente?.ruta ? `<a href="${e(siguiente.ruta)}">${esc(t.siguiente)}</a>` : `<strong>${esc(t.siguiente)}</strong> <span class="etiqueta etiqueta-preparacion">En preparación</span>`}</p>
   </nav>
+</div>
+<nav class="indice-lateral" aria-label="Índice del tema"><p>En este tema</p><ul>
+  <li><a href="#reto">Reto 10 s</a></li>
+  <li><a href="#aprende">Aprende</a><ul>${indice}</ul></li>
+  <li><a href="#practica">Practica</a></li>
+${M.ESENCIAL ? `  <li><a href="#esencial">Lo esencial</a></li>
+` : ''}  <li><a href="#material">Material completo</a></li>
+</ul></nav>
 </div>
 <script type="application/json" id="datos-tema">${json}</script>
 <script src="${recurso(ruta, 'assets/js/tema.js')}${ver('assets/js/tema.js')}" defer></script>`;

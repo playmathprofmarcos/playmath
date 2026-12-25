@@ -591,3 +591,32 @@
     }
   }
 })();
+
+/* Índice lateral (computadora): marca la parte que se está leyendo. */
+(function () {
+  'use strict';
+  var indice = document.querySelector('.indice-lateral');
+  if (!indice) return;
+  var enlaces = [].slice.call(indice.querySelectorAll('a[href^="#"]'));
+  var destinos = enlaces.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var actual = null, pendiente = false;
+  function marcar() {
+    pendiente = false;
+    if (!indice.offsetParent) return;
+    var limite = 190, elegido = null;
+    destinos.forEach(function (d, i) { if (d && d.getBoundingClientRect().top <= limite) elegido = enlaces[i]; });
+    if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) elegido = enlaces[enlaces.length - 1];
+    if (elegido === actual) return;
+    if (actual) actual.removeAttribute('aria-current');
+    if (elegido) {
+      elegido.setAttribute('aria-current', 'location');
+      // En pantallas bajas el índice se desplaza solo para que la parte actual quede a la vista.
+      indice.scrollTop += elegido.getBoundingClientRect().top - indice.getBoundingClientRect().top - indice.clientHeight / 2;
+    } else indice.scrollTop = 0;
+    actual = elegido;
+  }
+  function pedir() { if (!pendiente) { pendiente = true; window.requestAnimationFrame(marcar); } }
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  marcar();
+})();
