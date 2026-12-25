@@ -353,13 +353,14 @@ ${M.ESENCIAL ? `  <section id="esencial" class="parte">
     <p>Siguiente tema: ${siguiente?.ruta ? `<a href="${e(siguiente.ruta)}">${esc(t.siguiente)}</a>` : `<strong>${esc(t.siguiente)}</strong> <span class="etiqueta etiqueta-preparacion">En preparación</span>`}</p>
   </nav>
 </div>
+<div class="indice-marco"><img class="indice-leon" src="${recurso(ruta, 'assets/img/leon-asomado.png')}" alt="" width="380" height="280">
 <nav class="indice-lateral" aria-label="Índice del tema"><p>En este tema</p><ul>
   <li><a href="#reto">Reto 10 s</a></li>
   <li><a href="#aprende">Aprende</a><ul>${indice}</ul></li>
   <li><a href="#practica">Practica</a></li>
 ${M.ESENCIAL ? `  <li><a href="#esencial">Lo esencial</a></li>
 ` : ''}  <li><a href="#material">Material completo</a></li>
-</ul></nav>
+</ul></nav></div>
 </div>
 <script type="application/json" id="datos-tema">${json}</script>
 <script src="${recurso(ruta, 'assets/js/tema.js')}${ver('assets/js/tema.js')}" defer></script>`;
